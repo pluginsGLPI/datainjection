@@ -45,7 +45,7 @@ $(function() {
         }
 
         // On model change
-        $('#clientinjection_form' + rand + ' select[name="dropdown_models"]').on('change select2:select', function() {
+        $('#clientinjection_form' + rand + ' select[name="dropdown_models"]').on('change', function() {
             loadFormForModel($(this).val());
         });
 
