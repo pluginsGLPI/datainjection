@@ -16,6 +16,11 @@ and this project adheres to [Semantic Versioning](http://semver.org/).
 - Fix file name display in the PDF report header
 - Fix temporary error file not being removed when its download fails
 - Use the query builder for the remaining queries
+- Fix models left in a deleted entity: declare their entity relation so it is checked and replaced on entity deletion, and move models already left in a deleted entity to the root entity
+
+### Added
+
+- Make the plugin compatible with the Content Security Policy
 
 ## [2.15.13] - 2026-11-13
 
