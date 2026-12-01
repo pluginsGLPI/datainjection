@@ -252,7 +252,7 @@ final class InjectionTypeRowTest extends DbTestCase
 
         $this->assertInstanceOf(Response::class, $response);
         $this->assertSame(Response::HTTP_OK, $response->getStatusCode());
-        $this->assertSame('"name"' . $delimiter . '"serial"' . "\n", $response->getContent());
+        $this->assertSame('name' . $delimiter . 'serial' . "\n", $response->getContent());
         $this->assertSame(
             'attachment; filename="Sample_model.csv"',
             $response->headers->get('Content-Disposition'),

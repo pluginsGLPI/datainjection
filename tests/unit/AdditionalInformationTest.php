@@ -155,6 +155,6 @@ final class AdditionalInformationTest extends DbTestCase
         unset($_SESSION['datainjection']['infos']);
 
         self::assertStringNotContainsString('<script>', $html);
-        self::assertStringContainsString("value='&#039;&gt;&lt;script&gt;", $html);
+        self::assertStringContainsString('value="&#039;&gt;&lt;script&gt;', $html);
     }
 }
