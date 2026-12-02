@@ -65,7 +65,7 @@
             {% else %}
                 {% set message = __("Watch out, you're about to inject data into GLPI. Are you sure you want to do it ?", 'datainjection') %}
             {% endif %}
-            {{ inputs.submit('upload', submit_label, submit_label, {'additional_attributes': {'onclick': "return window.confirm('" ~ message|e('js') ~ "');"}}) }}
+            {{ inputs.submit('upload', submit_label, submit_label, {'additional_attributes': {'data-datainjection-confirm': message}}) }}
         {% else %}
             {{ inputs.submit('upload', submit_label, submit_label) }}
         {% endif %}
