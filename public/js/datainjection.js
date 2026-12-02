@@ -64,21 +64,38 @@ function initMappingRows(form, url) {
    };
 
    $(form).on('change', 'select[name$="[itemtype]"]', function () {
-      const row    = this.closest('tr');
-      const field  = $(row).find('select[name$="[value]"]');
-      const params = JSON.parse(row.dataset.fieldParams);
+      const table    = this;
+      const itemtype = table.value;
+      const row      = table.closest('tr');
+      const field    = $(row).find('select[name$="[value]"]');
+      const params   = JSON.parse(row.dataset.fieldParams);
+
+      // The table may change again before the response: only the last selected table applies
+      const isStale = () => table.value !== itemtype;
 
       field.prop('disabled', true);
       $.post(url, {
-         itemtype:        this.value,
+         itemtype:        itemtype,
          primary_type:    params.primary_type,
          called_by:       params.called_by,
          mapping_or_info: params.mapping_or_info,
       }).done((data) => {
+         if (isStale()) {
+            return;
+         }
          field.empty();
          data.fields.forEach(([key, label]) => field.append(new Option(label, key)));
          field.val(data.value);
+      }).fail(() => {
+         if (isStale()) {
+            return;
+         }
+         // Never keep the fields of the previous table
+         field.empty().append(new Option('-----', 'none')).val('none');
       }).always(() => {
+         if (isStale()) {
+            return;
+         }
          field.prop('disabled', false).trigger('change');
       });
    });

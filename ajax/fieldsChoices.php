@@ -48,7 +48,8 @@ try {
 
 if (
     !is_a($primary_type, CommonDBTM::class, true)
-    || ($itemtype !== PluginDatainjectionInjectionType::NO_VALUE && !is_a($itemtype, CommonDBTM::class, true))
+    // Only the types the table dropdown can send (the empty value included)
+    || !isset(PluginDatainjectionInjectionType::getLinkedTypes($primary_type)[$itemtype])
     || !in_array($called_by, [PluginDatainjectionMapping::class, PluginDatainjectionInfo::class], true)
     || !isset($mapping_or_info['models_id'], $mapping_or_info['value'])
 ) {
