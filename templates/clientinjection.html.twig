@@ -41,17 +41,19 @@
                 </div>
                 <div class="col-12">
                     {% if models|length > 0 %}
-                        {{ fields.dropdownField(
-                            'PluginDatainjectionModel',
-                            'dropdown_models',
-                            0,
-                            __('Model', 'datainjection'),
-                            {
-                                'add_field_class'   : 'col-sm-12',
-                                'input_class'       : 'col-6 col-sm-6',
-                                'label_class'       : 'col-6 col-sm-6',
-                            }
-                        ) }}
+                        <div class="datainjection-centered-fields mx-auto">
+                            {{ fields.dropdownField(
+                                'PluginDatainjectionModel',
+                                'dropdown_models',
+                                0,
+                                __('Model', 'datainjection'),
+                                {
+                                    'field_class': 'col-12',
+                                    'label_class': 'col-sm-4',
+                                    'input_class': 'col-sm-8',
+                                }
+                            ) }}
+                        </div>
                     {% else %}
                         {% set text = __('No model currently available', 'datainjection') %}
                         {% if can_create_model %}
@@ -64,13 +66,14 @@
 
             <div class="row mt-3">
                 <div class="col-12">
+                    {# Loaded by clientinjection.js #}
                     <span id="span_injection" name="span_injection"
                           data-datainjection-model-form
                           data-rand="{{ rand }}"
                           data-upload-url="{{ upload_url }}"
                           data-result-url="{{ result_url }}"
-                          data-models-id="{{ models_id }}"
-                          data-step="{{ step }}"
+                          data-models-id="{{ models_id ?: 0 }}"
+                          data-step="{{ step ?: 0 }}"
                           data-result-step="{{ result_step }}"></span>
                     {{ call('Html::script', ['/plugins/datainjection/js/clientinjection.js', {'version': constant('PLUGIN_DATAINJECTION_VERSION')}, false])|raw }}
                 </div>
