@@ -42,6 +42,7 @@ use PluginDatainjectionInfo;
 use PluginDatainjectionMapping;
 use PluginDatainjectionModel;
 use Session;
+use Symfony\Component\DomCrawler\Crawler;
 
 final class AdditionalInformationTest extends DbTestCase
 {
@@ -128,8 +129,14 @@ final class AdditionalInformationTest extends DbTestCase
         PluginDatainjectionInfo::displayAdditionalInformation($info);
         $html = ob_get_clean();
 
-        self::assertStringContainsString("name='info[DeviceProcessor][designation]'", $html);
+        $crawler = new Crawler($html);
+        $input   = $crawler->filter('input[name="info[DeviceProcessor][designation]"]');
+        self::assertCount(1, $input);
         self::assertStringContainsString(DeviceProcessor::getTypeName(1) . ' - ', $html);
+
+        // The label targets the input
+        self::assertNotEmpty($input->attr('id'));
+        self::assertSame($input->attr('id'), $crawler->filter('label')->attr('for'));
     }
 
     public function testPostedValueIsEscaped(): void
@@ -148,6 +155,6 @@ final class AdditionalInformationTest extends DbTestCase
         unset($_SESSION['datainjection']['infos']);
 
         self::assertStringNotContainsString('<script>', $html);
-        self::assertStringContainsString("value='&#039;&gt;&lt;script&gt;", $html);
+        self::assertStringContainsString('value="&#039;&gt;&lt;script&gt;', $html);
     }
 }
