@@ -42,6 +42,7 @@ use PluginDatainjectionInfo;
 use PluginDatainjectionMapping;
 use PluginDatainjectionModel;
 use Session;
+use Symfony\Component\DomCrawler\Crawler;
 
 final class AdditionalInformationTest extends DbTestCase
 {
@@ -128,7 +129,35 @@ final class AdditionalInformationTest extends DbTestCase
         PluginDatainjectionInfo::displayAdditionalInformation($info);
         $html = ob_get_clean();
 
-        self::assertStringContainsString("name='info[DeviceProcessor][designation]'", $html);
+        $crawler = new Crawler($html);
+        $input   = $crawler->filter('input[name="info[DeviceProcessor][designation]"]');
+        self::assertCount(1, $input);
         self::assertStringContainsString(DeviceProcessor::getTypeName(1) . ' - ', $html);
+
+        // The label targets the input
+        self::assertNotEmpty($input->attr('id'));
+        self::assertSame($input->attr('id'), $crawler->filter('label')->attr('for'));
     }
+<<<<<<< HEAD
+=======
+
+    public function testPostedValueIsEscaped(): void
+    {
+        $this->login();
+
+        $info = new PluginDatainjectionInfo();
+        $info->fields = ['itemtype' => 'DeviceProcessor', 'value' => 'designation', 'is_mandatory' => 0];
+
+        $_SESSION['datainjection']['infos'] = ['DeviceProcessor' => ['designation' => "'><script>alert(1)</script>"]];
+
+        ob_start();
+        PluginDatainjectionInfo::displayAdditionalInformation($info);
+        $html = ob_get_clean();
+
+        unset($_SESSION['datainjection']['infos']);
+
+        self::assertStringNotContainsString('<script>', $html);
+        self::assertStringContainsString('value="&#039;&gt;&lt;script&gt;', $html);
+    }
+>>>>>>> 641743f (Refactor: render the forms with Twig instead of echo (#697))
 }

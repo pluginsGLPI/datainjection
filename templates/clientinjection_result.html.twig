@@ -26,9 +26,14 @@
  # -------------------------------------------------------------------------
  #}
 
+<<<<<<< HEAD
 {% import 'components/form/basic_inputs_macros.html.twig' as inputs %}
 
   <form method="post" action="{{ from_url }}">
+=======
+  <form method="post" action="{{ from_url }}">
+    <input type="hidden" name="_glpi_csrf_token" value="{{ csrf_token() }}" />
+>>>>>>> 641743f (Refactor: render the forms with Twig instead of echo (#697))
     <div class="hr-text mt-5 mb-5">
         <i class="fa-2x ti ti-chart-bar"></i>
         <span>{{ __("Injection's results", 'datainjection') }}</span>
@@ -63,7 +68,12 @@
       </div>
     </div>
 
+<<<<<<< HEAD
     <div class="d-flex justify-content-end">
       {{ inputs.submit('finish', __('Finish', 'datainjection'), __('Finish', 'datainjection')) }}
+=======
+    <div class="border-top pt-3 mt-3 d-flex justify-content-end gap-2">
+      <input class="btn btn-primary" type="submit" name="finish" value="{{ __('Finish', 'datainjection') }}">
+>>>>>>> 641743f (Refactor: render the forms with Twig instead of echo (#697))
     </div>
 </form>

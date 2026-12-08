@@ -60,5 +60,20 @@ abstract class AbstractDataInjectionTestCase extends DbTestCase
             $DB->clearSchemaCache();
             $DB->beginTransaction();
         }
+<<<<<<< HEAD:tests/AbstractDataInjectionTestCase.php
     }
 }
+=======
+
+        // On model change
+        $('#clientinjection_form' + rand + ' select[name="dropdown_models"]').on('change', function() {
+            loadFormForModel($(this).val());
+        });
+
+        // Initial load
+        if (modelId > 0) {
+            loadFormForModel(modelId);
+        }
+    });
+});
+>>>>>>> 641743f (Refactor: render the forms with Twig instead of echo (#697)):public/js/clientinjection.js

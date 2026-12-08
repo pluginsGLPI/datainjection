@@ -118,10 +118,18 @@ class PluginDatainjectionInjectionType
     /**
     * Get all types linked with a primary type
     *
+<<<<<<< HEAD
     * @param mixed $mapping_or_info
     * @param array $options            array
    **/
     public static function dropdownLinkedTypes($mapping_or_info, $options = [])
+=======
+    * @param string $primary_type
+    *
+    * @return array itemtype => name, with the empty value on top
+   **/
+    public static function getLinkedTypes($primary_type)
+>>>>>>> 641743f (Refactor: render the forms with Twig instead of echo (#697))
     {
         /** @var array[mixed] $INJECTABLE_TYPES */
         /** @var array $CFG_GLPI */
@@ -129,6 +137,7 @@ class PluginDatainjectionInjectionType
 
         getTypesToInject(); // populate $INJECTABLE_TYPES
 
+<<<<<<< HEAD
         $p['primary_type']    = '';
         $p['itemtype']        = self::NO_VALUE;
         // Use hex code for all special chars to prevent problems when adding/stripping slashes
@@ -155,20 +164,32 @@ class PluginDatainjectionInjectionType
         //Add null value
         $values[self::NO_VALUE] = __('-------Choose a table-------', 'datainjection');
 
+=======
+>>>>>>> 641743f (Refactor: render the forms with Twig instead of echo (#697))
         //Add primary_type to the list of availables types
-        if (!is_a($p['primary_type'], CommonDBTM::class, true)) {
-            throw new HttpException(500, 'Class ' . $p['primary_type'] . ' is not a valid class');
+        if (!is_a($primary_type, CommonDBTM::class, true)) {
+            throw new HttpException(500, 'Class ' . $primary_type . ' is not a valid class');
         }
 
+<<<<<<< HEAD
         $type                       = new $p['primary_type']();
         $values[$p['primary_type']] = $type->getTypeName();
+=======
+        //The linked types are the same for all the rows of a model: computed once per request
+        static $values_by_primary_type = [];
+        if (isset($values_by_primary_type[$primary_type])) {
+            return $values_by_primary_type[$primary_type];
+        }
+
+        $values = [$primary_type => $primary_type::getTypeName()];
+>>>>>>> 641743f (Refactor: render the forms with Twig instead of echo (#697))
 
         foreach ($INJECTABLE_TYPES as $type => $plugin) {
             if (is_a($type, CommonDBTM::class, true)) {
                 $injectionClass = new $type();
                 if (method_exists($injectionClass, 'connectedTo')) {
                     $connected_to   = $injectionClass->connectedTo();
-                    if (in_array($p['primary_type'], $connected_to)) {
+                    if (in_array($primary_type, $connected_to)) {
                         $typename          = getItemTypeForTable($injectionClass->getTable());
                         $values[$typename] = call_user_func([$type, 'getTypeName']);
                     }
@@ -177,6 +198,7 @@ class PluginDatainjectionInjectionType
         }
 
         asort($values);
+<<<<<<< HEAD
 
         $rand = Dropdown::showFromArray(
             "data[" . $mappings_id . "][itemtype]",
@@ -192,10 +214,17 @@ class PluginDatainjectionInjectionType
         Ajax::updateItem($toupdate, $url_field, $p, $toobserve);
         Ajax::updateItemOnSelectEvent($toobserve, $toupdate, $url_field, $p);
         return $rand;
+=======
+        //Add null value on top of the list
+        $values_by_primary_type[$primary_type] = [self::NO_VALUE => Dropdown::EMPTY_VALUE] + $values;
+
+        return $values_by_primary_type[$primary_type];
+>>>>>>> 641743f (Refactor: render the forms with Twig instead of echo (#697))
     }
 
 
     /**
+<<<<<<< HEAD
     * @param array $options   array
    **/
     public static function dropdownFields($options = [])
@@ -204,12 +233,21 @@ class PluginDatainjectionInjectionType
         global $CFG_GLPI;
 
         $used                 = [];
+=======
+    * Get the fields that can be mapped for an itemtype, and the value to select
+    *
+    * @param array $options   itemtype, primary_type, called_by and mapping_or_info (array, or JSON if need_decode)
+    *
+    * @return array{fields: array, value: string}
+   **/
+    public static function getFieldsChoices($options = [])
+    {
+>>>>>>> 641743f (Refactor: render the forms with Twig instead of echo (#697))
         $p['itemtype']        = self::NO_VALUE;
         $p['primary_type']    = '';
         $p['mapping_or_info'] = [];
         $p['called_by']       = '';
         $p['need_decode']     = true;
-        $p['fields_update']   = true;
 
         foreach ($options as $key => $value) {
             $p[$key] = $value;
@@ -225,7 +263,7 @@ class PluginDatainjectionInjectionType
         }
 
         $fields = [];
-        $fields[self::NO_VALUE] = __('-------Choose a field-------', 'datainjection');
+        $used   = [];
 
         //By default field has no default value
         $mapping_value = self::NO_VALUE;
@@ -261,8 +299,10 @@ class PluginDatainjectionInjectionType
             $used = self::getUsedMappingsOrInfos($p);
         }
 
+        $fields = array_diff_key($fields, $used);
         asort($fields);
 
+<<<<<<< HEAD
         $rand = Dropdown::showFromArray(
             "data[" . $mapping_or_info['id'] . "][value]",
             $fields,
@@ -285,6 +325,133 @@ class PluginDatainjectionInjectionType
             $url,
             $p,
         );
+=======
+        if (!isset($fields[$mapping_value])) {
+            $mapping_value = self::NO_VALUE;
+        }
+
+        return [
+            //Add null value on top of the list
+            'fields' => [self::NO_VALUE => Dropdown::EMPTY_VALUE] + $fields,
+            'value'  => $mapping_value,
+        ];
+    }
+
+
+    /**
+    * Indicates if the link field / mandatory checkbox is available for a mapping or an info
+    *
+    * @param string $called_by     class of the mapping or info
+    * @param string $primary_type  primary type of the model
+    * @param string $itemtype      selected table
+    * @param string $value         selected field
+   **/
+    public static function canBeMandatory($called_by, $primary_type, $itemtype, $value)
+    {
+        return $called_by == PluginDatainjectionInfo::class || (
+            $primary_type == $itemtype
+            && !in_array($value, self::NON_MANDATORY_FIELDS)
+        );
+    }
+
+
+    /**
+    * Get the fields targeted by the other kind of rows of a model: the infos ones for a mapping,
+    * the mappings ones for an info. A field should not be both mapped from the file and asked as info.
+    *
+    * @param string $called_by  class of the mapping or info
+    * @param int    $models_id
+    *
+    * @return string[] "itemtype|field" keys
+   **/
+    public static function getOtherTargetedFields($called_by, $models_id)
+    {
+        /** @var array<string, string[]> $cache */
+        static $cache = [];
+
+        $table = $called_by == PluginDatainjectionInfo::class
+            ? PluginDatainjectionMapping::getTable()
+            : PluginDatainjectionInfo::getTable();
+        $key = $table . '_' . $models_id;
+
+        if (!isset($cache[$key])) {
+            $cache[$key] = [];
+            $rows = getAllDataFromTable($table, [
+                'models_id' => $models_id,
+                'NOT'       => ['value' => self::NO_VALUE],
+            ]);
+            foreach ($rows as $row) {
+                $cache[$key][] = $row['itemtype'] . '|' . $row['value'];
+            }
+        }
+
+        return $cache[$key];
+    }
+
+
+    /**
+    * Get the data needed to display a mapping or info row: table and field dropdowns,
+    * mandatory checkbox, and the parameters used to refresh the fields client side
+    *
+    * @param PluginDatainjectionMapping|PluginDatainjectionInfo $mapping_or_info
+    * @param string $primary_type
+    *
+    * @return array
+   **/
+    public static function getRow($mapping_or_info, $primary_type)
+    {
+        $id       = $mapping_or_info->fields['id'];
+        $itemtype = $mapping_or_info->fields['itemtype'];
+        // The stored itemtype may no longer be injectable (e.g. a Fields container of a disabled plugin)
+        if (!isset(self::getLinkedTypes($primary_type)[$itemtype])) {
+            $itemtype = self::NO_VALUE;
+        }
+
+        $choices = self::getFieldsChoices([
+            'itemtype'        => $itemtype,
+            'primary_type'    => $primary_type,
+            'mapping_or_info' => $mapping_or_info->fields,
+            'called_by'       => $mapping_or_info::class,
+            'need_decode'     => false,
+        ]);
+
+        $other_targets = self::getOtherTargetedFields($mapping_or_info::class, $mapping_or_info->fields['models_id']);
+
+        return [
+            'has_conflict'   => in_array($itemtype . '|' . $choices['value'], $other_targets, true),
+            'conflict_label' => sprintf(
+                __('This field is also used in %s', 'datainjection'),
+                $mapping_or_info::class == PluginDatainjectionInfo::class
+                    ? __('Mappings', 'datainjection')
+                    : __('Additional Information', 'datainjection'),
+            ),
+            'id'            => $id,
+            'itemtype_html' => Dropdown::showFromArray(
+                "data[" . $id . "][itemtype]",
+                self::getLinkedTypes($primary_type),
+                ['value' => $itemtype, 'width' => '100%', 'display' => false],
+            ),
+            'field_html'    => Dropdown::showFromArray(
+                "data[" . $id . "][value]",
+                $choices['fields'],
+                ['value' => $choices['value'], 'width' => '100%', 'display' => false],
+            ),
+            'is_mapped'        => $choices['value'] != self::NO_VALUE,
+            'is_mandatory'     => (bool) $mapping_or_info->fields['is_mandatory'],
+            'can_be_mandatory' => self::canBeMandatory($mapping_or_info::class, $primary_type, $itemtype, $choices['value']),
+            'params'           => [
+                'primary_type'    => $primary_type,
+                'called_by'       => $mapping_or_info::class,
+                // Use hex code for all special chars to prevent problems when adding/stripping slashes
+                'mapping_or_info' => json_encode(
+                    $mapping_or_info->fields,
+                    JSON_HEX_TAG | JSON_HEX_APOS | JSON_HEX_QUOT | JSON_HEX_AMP,
+                ),
+                'non_mandatory'   => self::NON_MANDATORY_FIELDS,
+                'other_targets'   => $other_targets,
+            ],
+        ];
+>>>>>>> 641743f (Refactor: render the forms with Twig instead of echo (#697))
     }
 
 
@@ -328,6 +495,7 @@ class PluginDatainjectionInjectionType
         || (strtolower((string) $option['linkfield']) == $name);
     }
 
+<<<<<<< HEAD
     /**
     * @param array $options   array
     **/
@@ -362,6 +530,8 @@ class PluginDatainjectionInjectionType
         }
     }
 
+=======
+>>>>>>> 641743f (Refactor: render the forms with Twig instead of echo (#697))
 
     /**
     * @param array $options   array
