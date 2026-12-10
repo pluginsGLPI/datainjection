@@ -33,16 +33,15 @@ namespace GlpiPlugin\Datainjection\Tests\Unit;
 use Computer;
 use DBmysql;
 use Entity;
-use Glpi\Tests\DbTestCase;
+use GlpiPlugin\Datainjection\Tests\AbstractDataInjectionTestCase;
 use Migration;
 use PluginDatainjectionModel;
 use Session;
 
-final class ModelEntityRelationTest extends DbTestCase
+final class ModelEntityRelationTest extends AbstractDataInjectionTestCase
 {
     public function testModelIsMovedWhenItsEntityIsReplaced(): void
     {
-        $this->login();
         $root_id = getItemByTypeName(Entity::class, '_test_root_entity', true);
 
         $entity = $this->createItem(Entity::class, [
@@ -72,7 +71,6 @@ final class ModelEntityRelationTest extends DbTestCase
         /** @var DBmysql $DB */
         global $DB;
 
-        $this->login();
         $entity_id = getItemByTypeName(Entity::class, '_test_child_1', true);
 
         $orphan = $this->createItem(PluginDatainjectionModel::class, [
