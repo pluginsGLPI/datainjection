@@ -17,10 +17,33 @@ and this project adheres to [Semantic Versioning](http://semver.org/).
 
 ## [2.17.0] - 2026-11-13
 
+### Fixed
+
+- Fix handling of additional information values in the injection form
+- Fix model checks on the injection upload and the PDF report export
+- Fix rights used by the model field dropdowns
+- Fix CSV export of headers and of the model sample file
+- Fix file name display in the PDF report header
+- Fix temporary error file not being removed when its download fails
+- Use the query builder for the remaining queries
+- Fix models left in a deleted entity: declare their entity relation so it is checked and replaced on entity deletion, and move models already left in a deleted entity to the root entity
+
 ### Added
 
+<<<<<<< HEAD
 - Add Transifex translations link to README
 - Inject generic assets, including their type, model, comment and custom fields
+=======
+- Make the plugin compatible with the Content Security Policy
+
+## [2.15.13] - 2026-11-13
+
+### Fixed
+
+- Fix the uploaded file name being lost after the client injection upload step
+- Fix models mapped to additional fields (Fields plugin) becoming inaccessible and their values being rejected on injection
+- Fix entity injection failing when additional fields (Fields plugin) are mapped
+>>>>>>> c784dc8 (Fix - Injection form checks and CSV exports (#717))
 - Fix additional information sharing a field name across itemtypes (e.g. two device designations) overwriting each other, and show the itemtype next to each field
 - Stop flagging a network port injection as partial when no connection to a network equipment port is requested
 - Made several generic warnings more explicit. They explain why the mapping failed.

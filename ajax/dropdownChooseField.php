@@ -34,5 +34,11 @@ if (strpos((string) $_SERVER['PHP_SELF'], "dropdownChooseField.php")) {
     Html::header_nocache();
 }
 
+<<<<<<< HEAD
 Session::checkCentralAccess();
+=======
+Session::checkRight(PluginDatainjectionClientInjection::$rightname, READ);
+// Reads the session only: release it so that the calls of a tab run in parallel
+Session::writeClose();
+>>>>>>> c784dc8 (Fix - Injection form checks and CSV exports (#717))
 PluginDatainjectionInjectionType::dropdownFields($_POST);
