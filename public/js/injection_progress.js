@@ -43,26 +43,20 @@ function startBatchInjection(container) {
 
     let offset = 0;
 
-    // GLPI progress bar (Html::getProgressBar())
-    const progressContainer = container.querySelector('.progress');
-    const progressBar = container.querySelector('.progress-bar');
-
     function updateProgressBar(progress) {
+        const progressBar = container.querySelector('.progress-bar');
+        const progressContainer = container.querySelector('.progress');
         if (progressBar && progressContainer) {
-            const label = Math.floor(progress) + ' %';
             progressBar.style.width = progress + '%';
-            progressBar.textContent = label;
-            progressBar.setAttribute('aria-valuenow', progress);
-            // Bootstrap reads the tooltip text from this attribute once initialized
-            progressContainer.setAttribute('title', label);
-            progressContainer.setAttribute('data-bs-original-title', label);
+            progressBar.textContent = progress + '%';
+            progressContainer.setAttribute('aria-valuenow', progress);
         }
     }
 
     function updateStatus(processed, total) {
         const status = container.querySelector('#injection_status');
         if (status) {
-            status.textContent = statusLabel + ' - ' + processed + ' / ' + total + ' ' + linesLabel;
+            status.textContent = statusLabel + ' — ' + processed + ' / ' + total + ' ' + linesLabel;
         }
     }
 
@@ -81,7 +75,11 @@ function startBatchInjection(container) {
                 offset = response.offset;
 
                 if (response.done) {
-                    $(container).find('#span_injection').load(resultUrl, {
+                    const progressBar = container.querySelector('.progress-bar');
+                    if (progressBar) {
+                        progressBar.classList.remove('progress-bar-animated');
+                    }
+                    $('#span_injection').load(resultUrl, {
                         models_id: modelId,
                         nblines: nblines
                     });
@@ -90,10 +88,10 @@ function startBatchInjection(container) {
                 }
             },
             error: function() {
-                // Same failure display as the GLPI ProgressIndicator
+                const progressBar = container.querySelector('.progress-bar');
                 if (progressBar) {
+                    progressBar.classList.remove('progress-bar-animated');
                     progressBar.textContent = errorLabel;
-                    progressBar.classList.replace('bg-info', 'bg-danger');
                 }
             }
         });
@@ -101,3 +99,10 @@ function startBatchInjection(container) {
 
     processBatch();
 }
+
+$(function() {
+    document.querySelectorAll('[data-datainjection-injection]:not([data-datainjection-injection-ready])').forEach((container) => {
+        container.setAttribute('data-datainjection-injection-ready', '');
+        startBatchInjection(container);
+    });
+});

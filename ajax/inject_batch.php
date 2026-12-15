@@ -27,8 +27,9 @@
  * @link      https://github.com/pluginsGLPI/datainjection
  * -------------------------------------------------------------------------
  */
-use Symfony\Component\HttpFoundation\JsonResponse;
+use function Safe\json_encode;
 
+header("Content-Type: application/json; charset=UTF-8");
 Html::header_nocache();
 
 Session::checkRight(PluginDatainjectionClientInjection::$rightname, READ);
@@ -36,6 +37,6 @@ Session::checkRight(PluginDatainjectionClientInjection::$rightname, READ);
 $offset     = (int) ($_POST['offset'] ?? 0);
 $batch_size = (int) ($_POST['batch_size'] ?? 10);
 
-return new JsonResponse(
+echo json_encode(
     PluginDatainjectionClientInjection::processBatch($offset, $batch_size),
 );

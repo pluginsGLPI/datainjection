@@ -100,7 +100,6 @@ class PluginDatainjectionInfo extends CommonDBTM
     {
 
         if ($canedit) {
-<<<<<<< HEAD
             echo "<form method='post' name='form' id='form' action='"
              . Toolbox::getItemTypeFormURL(self::class) . "'>";
             echo "<table class='tab_cadre_fixe'>";
@@ -114,19 +113,30 @@ class PluginDatainjectionInfo extends CommonDBTM
             echo "<td class='center'>";
             $infos_id                  = -1;
             $info                      = new PluginDatainjectionInfo();
-=======
-            $info = new PluginDatainjectionInfo();
-            $info->getEmpty();
->>>>>>> 641743f (Refactor: render the forms with Twig instead of echo (#697))
             $info->fields['id']        = -1;
             $info->fields['models_id'] = $model->fields['id'];
+            $info->getEmpty();
 
-            TemplateRenderer::getInstance()->display('@datainjection/info_add_form.html.twig', [
-                'form_action' => Toolbox::getItemTypeFormURL(self::class),
-                'fields_url'  => plugin_datainjection_geturl() . "ajax/fieldsChoices.php",
-                'info'        => PluginDatainjectionInjectionType::getRow($info, $model->fields['itemtype']),
-                'model_id'    => $model->fields['id'],
-            ]);
+            $rand = PluginDatainjectionInjectionType::dropdownLinkedTypes(
+                $info,
+                ['primary_type'
+                                                                        => $model->fields['itemtype'],
+                ],
+            );
+            echo "</td>";
+            echo sprintf("<td class='center'><span id='span_field_%d'></span></td>", $infos_id);
+            echo sprintf("<td class='center'><span id='span_mandatory_%d'></span></td>", $infos_id);
+            echo "</tr>";
+
+            echo "<tr>";
+            echo "<td class='tab_bg_2 center' colspan='4'>";
+            echo "<input type='hidden' name='models_id' value='" . $model->fields['id'] . "'>";
+            echo "<input type='submit' name='update' value='" . _sx('button', 'Add') . "' class='submit' >";
+            echo "</td></tr>";
+
+            echo "</table>";
+            Html::closeForm();
+            echo "<br/>";
         }
     }
 
@@ -141,7 +151,6 @@ class PluginDatainjectionInfo extends CommonDBTM
         self::showAddInfo($model, $canedit);
 
         $model->loadInfos();
-<<<<<<< HEAD
         $nb = count($model->getInfos());
         $rand = mt_rand();
         if ($nb > 0) {
@@ -197,10 +206,10 @@ class PluginDatainjectionInfo extends CommonDBTM
                 echo "<tr>";
                 echo sprintf("<td><i class='%s fa-flip-horizontal fa-lg mx-2'></i></td>", $arrow);
                 echo "<td class='center' style='white-space:nowrap;'>";
-                echo sprintf("<a onclick= \"if ( markCheckboxes('%s') ) return false;\" href='#'>", $formname) . __s('Check all') . "</a></td>";
+                echo sprintf("<a href='#' data-datainjection-mark-checkboxes='%s'>", htmlescape($formname)) . __s('Check all') . "</a></td>";
                 echo "<td>/</td>";
                 echo "<td class='center' style='white-space:nowrap;'>";
-                echo sprintf("<a onclick= \"if ( unMarkCheckboxes('%s') ) return false;\" href='#'>", $formname) . __s('Uncheck all') . "</a></td>";
+                echo sprintf("<a href='#' data-datainjection-unmark-checkboxes='%s'>", htmlescape($formname)) . __s('Uncheck all') . "</a></td>";
                 echo "<td class='left' width='80%'>";
 
                 echo "<input type='submit' name='delete' ";
@@ -211,26 +220,7 @@ class PluginDatainjectionInfo extends CommonDBTM
 
             echo "</table>";
             Html::closeForm();
-=======
-        if (count($model->getInfos()) === 0) {
-            return;
->>>>>>> 641743f (Refactor: render the forms with Twig instead of echo (#697))
         }
-
-        $infos = [];
-        foreach ($model->getInfos() as $info) {
-            $infos[] = PluginDatainjectionInjectionType::getRow($info, $model->fields['itemtype']);
-        }
-
-        TemplateRenderer::getInstance()->display('@datainjection/infos_form.html.twig', [
-            'form_action' => Toolbox::getItemTypeFormURL(self::class),
-            'fields_url'  => plugin_datainjection_geturl() . "ajax/fieldsChoices.php",
-            'infos'       => $infos,
-            'nb_mandatory' => count(array_filter(array_column($infos, 'is_mandatory'))),
-            'canedit'     => $canedit,
-            'select_all'  => ($_GET['select'] ?? '') === 'all',
-            'model_id'    => $model->fields['id'],
-        ]);
     }
 
 
@@ -339,16 +329,9 @@ class PluginDatainjectionInfo extends CommonDBTM
             $info->fields['value'],
         );
         if ($option) {
-            ob_start();
+            echo "<td>" . htmlescape(sprintf(__('%1$s - %2$s'), $info->fields['itemtype']::getTypeName(1), $option['name'])) . "</td><td>";
             self::showAdditionalInformation($info, $option, $injectionClass, $values);
-            $field_html = ob_get_clean();
-
-            TemplateRenderer::getInstance()->display('@datainjection/info_additional_information.html.twig', [
-                'name'         => $info->getInputName(),
-                'label'        => sprintf(__('%1$s - %2$s'), $info->fields['itemtype']::getTypeName(1), $option['name']),
-                'field_html'   => $field_html,
-                'is_mandatory' => $info->isMandatory(),
-            ]);
+            echo "</td>";
         }
     }
 
@@ -377,20 +360,12 @@ class PluginDatainjectionInfo extends CommonDBTM
                     $value = ($option['default'] ?? '');
                 }
 
-<<<<<<< HEAD
                 echo sprintf("<input type='text' name='%s' value='%s'", $name, $value);
                 if (isset($option['size'])) {
                     echo " size='" . $option['size'] . "'";
                 }
 
                 echo ">";
-=======
-                TemplateRenderer::getInstance()->display('@datainjection/info_additional_input.html.twig', [
-                    'type'  => 'text',
-                    'name'  => $name,
-                    'value' => $value,
-                ]);
->>>>>>> 641743f (Refactor: render the forms with Twig instead of echo (#697))
                 break;
 
             case 'dropdown':
@@ -431,15 +406,7 @@ class PluginDatainjectionInfo extends CommonDBTM
                 break;
 
             case 'multiline_text':
-<<<<<<< HEAD
                 echo sprintf("<textarea cols='45' rows='5' name='%s'>%s</textarea>", $name, $value);
-=======
-                TemplateRenderer::getInstance()->display('@datainjection/info_additional_input.html.twig', [
-                    'type'  => 'textarea',
-                    'name'  => $name,
-                    'value' => $value,
-                ]);
->>>>>>> 641743f (Refactor: render the forms with Twig instead of echo (#697))
                 break;
 
             case 'dropdown_integer':
@@ -464,10 +431,7 @@ class PluginDatainjectionInfo extends CommonDBTM
                 break;
 
             case 'password':
-                TemplateRenderer::getInstance()->display('@datainjection/info_additional_input.html.twig', [
-                    'type' => 'password',
-                    'name' => $name,
-                ]);
+                echo sprintf("<input type='password' name='%s' value='' size='20' autocomplete='off'>", $name);
                 break;
 
             default:
@@ -475,6 +439,10 @@ class PluginDatainjectionInfo extends CommonDBTM
                     //If type is not a standard type, must be treated by specific injection class
                     $injectionClass->showAdditionalInformation($info, $option);
                 }
+        }
+
+        if ($info->isMandatory()) {
+            echo "&nbsp;*";
         }
     }
 
