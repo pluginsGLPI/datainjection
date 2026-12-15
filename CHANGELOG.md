@@ -11,6 +11,12 @@ and this project adheres to [Semantic Versioning](http://semver.org/).
 
 - Make the plugin compatible with the Content Security Policy
 
+### Changed
+
+- Redesign the mappings, additional information, file preview, injection log and profile rights screens
+- Show the mapped and link fields counters, and warn when a field is used both by a mapping and an additional information
+- `PluginDatainjectionInjectionType::dropdownLinkedTypes()`, `dropdownFields()` and `showMandatoryCheckbox()` are removed, and `PluginDatainjectionModelcsv::showSample()` returns a response instead of displaying the file
+
 ### Fixed
 
 - Fix models left in a deleted entity: declare their entity relation so it is checked and replaced on entity deletion, and move models already left in a deleted entity to the root entity
