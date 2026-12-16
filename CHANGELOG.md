@@ -23,6 +23,7 @@ and this project adheres to [Semantic Versioning](http://semver.org/).
 - Fix model checks on the injection upload and the PDF report export
 - Fix rights used by the model field dropdowns
 - Fix CSV export of headers and of the model sample file
+- Fix import refused with "Some mandatory fields are empty" when a mandatory additional field (Fields plugin) is mapped
 - Fix file name display in the PDF report header
 - Fix temporary error file not being removed when its download fails
 - Use the query builder for the remaining queries

@@ -34,6 +34,8 @@ if (file_exists(__DIR__ . '/../vendor/autoload.php')) {
     require __DIR__ . '/../vendor/autoload.php';
 }
 
+require_once __DIR__ . '/DatainjectionFieldTestTrait.php';
+
 if (!Plugin::isPluginActive('datainjection')) {
     throw new RuntimeException('Plugin datainjection is not active in the test database');
 }
