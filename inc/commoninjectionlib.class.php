@@ -1714,6 +1714,11 @@ class PluginDatainjectionCommonInjectionLib
                 }
 
                 $values = $this->getValuesForItemtype($this->primary_type);
+                if ($add && is_array($values)) {
+                    //Fields checks its mandatory fields when the item is created, before its own values are injected
+                    $values += $this->getFieldsDomContainerValues($values);
+                }
+
                 $newID  = $this->effectiveAddOrUpdate($this->injectionClass, $item, $values, $add);
 
                 if ($newID) {
@@ -1791,6 +1796,57 @@ class PluginDatainjectionCommonInjectionLib
     }
 
 
+    /**
+     * Non empty values mapped to the Fields "dom" container of the primary item, when it is displayed
+     * (the only container Fields checks when the item is created)
+     *
+     * @param array<string, mixed> $primary_values values of the primary item
+     *
+     * @return array<string, mixed>
+     **/
+    private function getFieldsDomContainerValues(array $primary_values): array
+    {
+        if (!class_exists('PluginFieldsContainer') || !class_exists('PluginFieldsContainerDisplayCondition')) {
+            return [];
+        }
+
+        foreach ($this->values as $itemtype => $data) {
+            if (!self::isFieldsContainerItemtype($itemtype)) {
+                continue;
+            }
+
+            $container = new PluginFieldsContainer();
+            if (!$container->getFromDB(self::getFieldsContainerId($itemtype)) || $container->fields['type'] !== 'dom') {
+                continue;
+            }
+
+            $item = getItemForItemtype($this->primary_type);
+            if ($item === false) {
+                return [];
+            }
+
+            $item->input = $primary_values;
+            if (!(new PluginFieldsContainerDisplayCondition())->computeDisplayContainer($item, $container->getID())) {
+                return [];
+            }
+
+            $values  = [];
+            $options = self::getInjectionClassInstance($itemtype)->getOptions($this->primary_type);
+            foreach ($data as $key => $value) {
+                //An empty value is left to the injection of the container itself
+                if ($value == self::EMPTY_VALUE || self::findSearchOption($options, $key) === false) {
+                    continue;
+                }
+
+                $values[$key] = $value;
+            }
+
+            return $values;
+        }
+
+        return [];
+    }
+
     public static function isFieldsContainerItemtype(string $itemtype): bool
     {
         return is_a($itemtype, 'PluginFieldsAbstractContainerInstance', true);
@@ -1799,16 +1855,21 @@ class PluginDatainjectionCommonInjectionLib
 
     public static function canWriteFieldsContainer(string $itemtype): bool
     {
+        return class_exists('PluginFieldsProfile') && PluginFieldsProfile::getRightOnContainer(
+            (int) $_SESSION['glpiactiveprofile']['id'],
+            self::getFieldsContainerId($itemtype),
+        ) > READ;
+    }
+
+    private static function getFieldsContainerId(string $itemtype): int
+    {
         /** @var DBmysql $DB */
         global $DB;
 
         //The generated table stores its container id as the column default
         $columns = $DB->listFields(getTableForItemType($itemtype));
 
-        return class_exists('PluginFieldsProfile') && PluginFieldsProfile::getRightOnContainer(
-            (int) $_SESSION['glpiactiveprofile']['id'],
-            (int) ($columns['plugin_fields_containers_id']['Default'] ?? 0),
-        ) > READ;
+        return (int) ($columns['plugin_fields_containers_id']['Default'] ?? 0);
     }
 
 
