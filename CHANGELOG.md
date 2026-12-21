@@ -13,6 +13,17 @@ and this project adheres to [Semantic Versioning](http://semver.org/).
 
 ### Fixed
 
+<<<<<<< HEAD
+=======
+- Fix handling of additional information values in the injection form
+- Fix model checks on the injection upload and the PDF report export
+- Fix rights used by the model field dropdowns
+- Fix CSV export of headers and of the model sample file
+- Fix import refused with "Some mandatory fields are empty" when a mandatory additional field (Fields plugin) is mapped
+- Fix file name display in the PDF report header
+- Fix temporary error file not being removed when its download fails
+- Use the query builder for the remaining queries
+>>>>>>> de1f5de (Fix(fields): Mapped mandatory additional fields reported as empty when creating items (#733))
 - Fix models left in a deleted entity: declare their entity relation so it is checked and replaced on entity deletion, and move models already left in a deleted entity to the root entity
 
 ## [2.17.0] - 2026-11-13
