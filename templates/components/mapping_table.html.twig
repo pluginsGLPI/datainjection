@@ -125,7 +125,7 @@
                   {% if selectable %}
                      <th>
                         <input type="checkbox" class="form-check-input" title="{{ __('Check all') }}" {{ select_all ? 'checked' : '' }}
-                               onchange="$(this).closest('table').find('input[name^=&quot;item[&quot;]').prop('checked', this.checked).trigger('change');">
+                               data-datainjection-check-all>
                      </th>
                   {% endif %}
                   {% if name_label is not null %}

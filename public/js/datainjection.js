@@ -162,6 +162,10 @@ function initSelectionActions(form) {
    refresh();
 }
 
+$(document).on('change', '[data-datainjection-check-all]', function () {
+   $(this).closest('table').find('input[name^="item["]').prop('checked', this.checked).trigger('change');
+});
+
 document.addEventListener('click', (e) => {
    const confirmButton = e.target.closest('[data-datainjection-confirm]');
    if (confirmButton !== null && !window.confirm(confirmButton.dataset.datainjectionConfirm)) {
