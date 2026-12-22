@@ -13,6 +13,7 @@ and this project adheres to [Semantic Versioning](http://semver.org/).
 
 ### Fixed
 
+- Fix import refused with "Some mandatory fields are empty" when a mandatory additional field (Fields plugin) is mapped
 - Fix models left in a deleted entity: declare their entity relation so it is checked and replaced on entity deletion, and move models already left in a deleted entity to the root entity
 
 ## [2.17.0] - 2026-11-13
