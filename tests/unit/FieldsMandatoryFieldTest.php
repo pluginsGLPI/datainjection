@@ -36,10 +36,10 @@ use Entity;
 use Glpi\Tests\DbTestCase;
 use Glpi\Tests\GLPITestCase;
 use GlpiPlugin\Datainjection\Tests\DatainjectionFieldTestTrait;
+use PHPUnit\Framework\Attributes\DataProvider;
 use Plugin;
 use PluginDatainjectionCommonInjectionLib;
 use PluginDatainjectionComputerInjection;
-use PHPUnit\Framework\Attributes\DataProvider;
 
 //Runs against the real Fields plugin: its mandatory fields are checked when the parent item is written
 final class FieldsMandatoryFieldTest extends DbTestCase
