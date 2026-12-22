@@ -360,9 +360,9 @@ class PluginDatainjectionInfo extends CommonDBTM
                     $value = ($option['default'] ?? '');
                 }
 
-                echo sprintf("<input type='text' name='%s' value='%s'", $name, $value);
+                echo sprintf("<input type='text' name='%s' value='%s'", htmlescape($name), htmlescape((string) $value));
                 if (isset($option['size'])) {
-                    echo " size='" . $option['size'] . "'";
+                    echo " size='" . (int) $option['size'] . "'";
                 }
 
                 echo ">";
@@ -406,7 +406,7 @@ class PluginDatainjectionInfo extends CommonDBTM
                 break;
 
             case 'multiline_text':
-                echo sprintf("<textarea cols='45' rows='5' name='%s'>%s</textarea>", $name, $value);
+                echo sprintf("<textarea cols='45' rows='5' name='%s'>%s</textarea>", htmlescape($name), htmlescape((string) $value));
                 break;
 
             case 'dropdown_integer':
@@ -491,6 +491,7 @@ class PluginDatainjectionInfo extends CommonDBTM
 
         $values    = [0 => Dropdown::EMPTY_VALUE];
 
+<<<<<<< HEAD
         $result = $DB->request([
             'SELECT' => ['id', 'template_name'],
             'FROM'   => $table,
@@ -501,6 +502,16 @@ class PluginDatainjectionInfo extends CommonDBTM
         ]);
 
         foreach ($result as $data) {
+=======
+        $iterator = $DB->request([
+            'SELECT' => ['id', 'template_name'],
+            'FROM'   => $table,
+            'WHERE'  => ['is_template' => 1] + getEntitiesRestrictCriteria($table),
+            'ORDER'  => 'template_name',
+        ]);
+
+        foreach ($iterator as $data) {
+>>>>>>> c784dc8 (Fix - Injection form checks and CSV exports (#717))
             $values[$data['id']] = $data['template_name'];
         }
 
