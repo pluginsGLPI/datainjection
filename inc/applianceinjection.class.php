@@ -61,6 +61,9 @@ class PluginDatainjectionApplianceInjection extends Appliance implements PluginD
 
         $tab           = Search::getOptions(get_parent_class($this));
 
+        //Specific to groups (simple group, not technical)
+        $tab[8]['linkfield'] = 'groups_id_normal';
+
         //Remove some options because some fields cannot be imported
         $blacklist     = PluginDatainjectionCommonInjectionLib::getBlacklistedOptions(get_parent_class($this));
         $notimportable = [5, 9, 31];

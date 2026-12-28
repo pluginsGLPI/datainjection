@@ -28,6 +28,7 @@
  * -------------------------------------------------------------------------
  */
 use Glpi\Exception\Http\HttpException;
+use Glpi\Features\AssignableItem;
 
 use function Safe\json_decode;
 use function Safe\json_encode;
@@ -39,6 +40,12 @@ class PluginDatainjectionInjectionType
 
     public const NON_MANDATORY_FIELDS = [
         'groups_id',  // Groups removed because they have become multiple fields for assets
+    ];
+
+    // Other group fields of the assets, stored in glpi_groups_items and not in the table of the item
+    public const NON_MANDATORY_ASSET_FIELDS = [
+        'groups_id_normal',
+        'groups_id_tech',
     ];
 
 
@@ -254,8 +261,23 @@ class PluginDatainjectionInjectionType
     {
         return $called_by == PluginDatainjectionInfo::class || (
             $primary_type == $itemtype
-            && !in_array($value, self::NON_MANDATORY_FIELDS)
+            && !in_array($value, self::getNonMandatoryFields($itemtype))
         );
+    }
+
+
+    /**
+    * Get the fields of an itemtype that cannot be used as link fields
+    *
+    * @param string $itemtype
+    *
+    * @return string[]
+   **/
+    private static function getNonMandatoryFields($itemtype): array
+    {
+        return Toolbox::hasTrait($itemtype, AssignableItem::class)
+            ? array_merge(self::NON_MANDATORY_FIELDS, self::NON_MANDATORY_ASSET_FIELDS)
+            : self::NON_MANDATORY_FIELDS;
     }
 
 
@@ -351,7 +373,7 @@ class PluginDatainjectionInjectionType
                     $mapping_or_info->fields,
                     JSON_HEX_TAG | JSON_HEX_APOS | JSON_HEX_QUOT | JSON_HEX_AMP,
                 ),
-                'non_mandatory'   => self::NON_MANDATORY_FIELDS,
+                'non_mandatory'   => self::getNonMandatoryFields($primary_type),
                 'other_targets'   => $other_targets,
             ],
         ];

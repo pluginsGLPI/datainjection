@@ -28,6 +28,8 @@ and this project adheres to [Semantic Versioning](http://semver.org/).
 - Fix temporary error file not being removed when its download fails
 - Use the query builder for the remaining queries
 - Fix models left in a deleted entity: declare their entity relation so it is checked and replaced on entity deletion, and move models already left in a deleted entity to the root entity
+- Fix missing `Group` field in mappable fields for `Monitor`, `NetworkEquipment`, `Peripheral`, `Phone` and `Appliance` injection
+- Fix missing `Group in charge` field in mappable fields for `Software`, `SoftwareLicense` and `Certificate` injection
 
 ## [2.15.13] - 2026-11-13
 
