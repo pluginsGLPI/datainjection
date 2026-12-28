@@ -70,6 +70,9 @@ class PluginDatainjectionSoftwareInjection extends Software implements PluginDat
         //Specific to location
         $tab[3]['linkfield']    = 'locations_id';
 
+        //Specific to groups (technical group): 'groups_id' stays the simple group, as in the saved models
+        $tab[49]['linkfield'] = 'groups_id_tech';
+
         //Remove some options because some fields cannot be imported
         $blacklist     = PluginDatainjectionCommonInjectionLib::getBlacklistedOptions(get_parent_class($this));
         $notimportable = [4, 5, 31, 72, 91, 92, 93, 160, 161, 162, 163, 164, 165, 166, 170];

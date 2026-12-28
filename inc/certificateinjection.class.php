@@ -61,6 +61,9 @@ class PluginDatainjectionCertificateInjection extends Certificate implements Plu
 
         $tab           = Search::getOptions(get_parent_class($this));
 
+        //Specific to groups (technical group): 'groups_id' stays the simple group, as in the saved models
+        $tab[49]['linkfield'] = 'groups_id_tech';
+
         //Remove some options because some fields cannot be imported
         $blacklist     = PluginDatainjectionCommonInjectionLib::getBlacklistedOptions(get_parent_class($this));
         $notimportable = [2, 14, 19, 61, 72, 121];

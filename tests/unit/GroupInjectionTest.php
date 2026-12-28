@@ -36,7 +36,18 @@ use Glpi\Tests\DbTestCase;
 use Group;
 use ITILCategory;
 use Computer;
+use Appliance;
+use Certificate;
+use Monitor;
+use NetworkEquipment;
+use Peripheral;
+use Phone;
 use PluginDatainjectionCommonInjectionLib;
+use PluginDatainjectionInjectionType;
+use PluginDatainjectionMapping;
+use Printer;
+use Software;
+use SoftwareLicense;
 
 final class GroupInjectionTest extends DbTestCase
 {
@@ -361,5 +372,88 @@ final class GroupInjectionTest extends DbTestCase
             $group->getID(),
             (int) $category->fields['groups_id'],
         );
+    }
+
+    public static function assetWithBothGroupFieldsProvider(): array
+    {
+        return [
+            'Appliance'        => [Appliance::class, 'groups_id_normal', 'groups_id'],
+            'Certificate'      => [Certificate::class, 'groups_id', 'groups_id_tech'],
+            'Computer'         => [Computer::class, 'groups_id_normal', 'groups_id'],
+            'Monitor'          => [Monitor::class, 'groups_id_normal', 'groups_id'],
+            'NetworkEquipment' => [NetworkEquipment::class, 'groups_id_normal', 'groups_id'],
+            'Peripheral'       => [Peripheral::class, 'groups_id_normal', 'groups_id'],
+            'Phone'            => [Phone::class, 'groups_id_normal', 'groups_id'],
+            'Printer'          => [Printer::class, 'groups_id_normal', 'groups_id'],
+            'Software'         => [Software::class, 'groups_id', 'groups_id_tech'],
+            'SoftwareLicense'  => [SoftwareLicense::class, 'groups_id', 'groups_id_tech'],
+        ];
+    }
+
+    /**
+     * "Group" and "Group in charge" must both be mappable, and each one must feed its own field.
+     *
+     * @dataProvider assetWithBothGroupFieldsProvider
+     */
+    public function testGroupAndGroupInChargeAreBothInjected(
+        string $itemtype,
+        string $group_field,
+        string $tech_group_field
+    ): void {
+        $this->login();
+        $entities_id = $this->getTestRootEntity(true);
+
+        $choices = PluginDatainjectionInjectionType::getFieldsChoices([
+            'itemtype'        => $itemtype,
+            'primary_type'    => $itemtype,
+            'called_by'       => PluginDatainjectionMapping::class,
+            'mapping_or_info' => [
+                'id'        => 0,
+                'models_id' => 0,
+                'name'      => 'unknown column',
+                'value'     => PluginDatainjectionInjectionType::NO_VALUE,
+            ],
+            'need_decode'     => false,
+        ]);
+        self::assertSame('Group', $choices['fields'][$group_field] ?? null);
+        self::assertStringStartsWith('Group in charge', $choices['fields'][$tech_group_field] ?? '');
+
+        $group = $this->createItem(Group::class, [
+            'name'        => 'Test_Group',
+            'entities_id' => $entities_id,
+        ]);
+        $tech_group = $this->createItem(Group::class, [
+            'name'        => 'Test_Group_in_charge',
+            'entities_id' => $entities_id,
+        ]);
+
+        $lib = new PluginDatainjectionCommonInjectionLib(
+            PluginDatainjectionCommonInjectionLib::getInjectionClassInstance($itemtype),
+            [
+                $itemtype => [
+                    'name'            => 'Test_item_with_both_groups',
+                    $group_field      => 'Test_Group',
+                    $tech_group_field => 'Test_Group_in_charge',
+                ],
+            ],
+            [
+                'rights' => [
+                    'can_add'      => true,
+                    'can_update'   => true,
+                    'add_dropdown' => false,
+                ],
+                'mandatory_fields' => [$itemtype => ['name' => true]],
+                'entities_id'      => $entities_id,
+            ],
+        );
+        $lib->processAddOrUpdate();
+
+        $results = $lib->getInjectionResults();
+        self::assertSame(PluginDatainjectionCommonInjectionLib::SUCCESS, $results['status']);
+
+        $item = getItemForItemtype($itemtype);
+        self::assertTrue($item->getFromDB($results[$itemtype]));
+        self::assertEquals([$group->getID()], $item->fields['groups_id']);
+        self::assertEquals([$tech_group->getID()], $item->fields['groups_id_tech']);
     }
 }

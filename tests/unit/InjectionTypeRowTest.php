@@ -41,6 +41,7 @@ use PluginDatainjectionModelcsv;
 use Session;
 use Symfony\Component\DomCrawler\Crawler;
 use Symfony\Component\HttpFoundation\Response;
+use TaskTemplate;
 
 final class InjectionTypeRowTest extends DbTestCase
 {
@@ -156,11 +157,21 @@ final class InjectionTypeRowTest extends DbTestCase
             'NetworkPort',
             'mac',
         ));
-        $this->assertFalse(PluginDatainjectionInjectionType::canBeMandatory(
+        foreach (['groups_id', 'groups_id_normal', 'groups_id_tech'] as $group_field) {
+            $this->assertFalse(PluginDatainjectionInjectionType::canBeMandatory(
+                PluginDatainjectionMapping::class,
+                Computer::class,
+                Computer::class,
+                $group_field,
+            ));
+        }
+
+        // The group of a task template is stored in its own table
+        $this->assertTrue(PluginDatainjectionInjectionType::canBeMandatory(
             PluginDatainjectionMapping::class,
-            Computer::class,
-            Computer::class,
-            'groups_id',
+            TaskTemplate::class,
+            TaskTemplate::class,
+            'groups_id_tech',
         ));
     }
 

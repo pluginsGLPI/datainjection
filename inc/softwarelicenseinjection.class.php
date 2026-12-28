@@ -80,6 +80,9 @@ class PluginDatainjectionSoftwareLicenseInjection extends SoftwareLicense implem
             $tab[100]['injectable']    = true;
         }
 
+        //Specific to groups (technical group): 'groups_id' stays the simple group, as in the saved models
+        $tab[49]['linkfield'] = 'groups_id_tech';
+
         //Remove some options because some fields cannot be imported
         $blacklist     = PluginDatainjectionCommonInjectionLib::getBlacklistedOptions(get_parent_class($this));
         $notimportable = [];
