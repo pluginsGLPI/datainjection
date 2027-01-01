@@ -12,7 +12,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-27 06:24+0000\n"
+"POT-Creation-Date: 2026-12-31 04:50+0000\n"
 "PO-Revision-Date: 2018-06-21 12:57+0000\n"
 "Last-Translator: Alan Lehoux, 2026\n"
 "Language-Team: Spanish (Argentina) (https://app.transifex.com/teclib/teams/28042/es_AR/)\n"
@@ -21,6 +21,252 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Language: es_AR\n"
 "Plural-Forms: nplurals=3; plural=n == 1 ? 0 : n != 0 && n % 1000000 == 0 ? 1 : 2;\n"
+
+#: templates/preview_mappings.html.twig front/popup.php:38
+msgid "See the file"
+msgstr "Ver el archivo"
+
+#: templates/preview_mappings.html.twig templates/mappings_form.html.twig
+#, php-format
+msgid "%d column"
+msgid_plural "%d columns"
+msgstr[0] "%d columna"
+msgstr[1] "%d columnas"
+msgstr[2] "%d columnas"
+
+#: templates/preview_mappings.html.twig templates/log_results.html.twig
+#, php-format
+msgid "%d line"
+msgid_plural "%d lines"
+msgstr[0] "%d línea"
+msgstr[1] "%d líneas"
+msgstr[2] "%d líneas"
+
+#: templates/preview_mappings.html.twig
+msgid "No data to display"
+msgstr "No hay datos para mostrar"
+
+#: templates/model_advanced_form.html.twig
+msgid "Model status"
+msgstr "Estado del modelo"
+
+#: templates/model_advanced_form.html.twig inc/model.class.php:465
+msgid "Type of data to import"
+msgstr "Tipo de datos a importar"
+
+#: templates/model_advanced_form.html.twig inc/model.class.php:451
+msgid "Allow lines creation"
+msgstr "Permitir creación de líneas"
+
+#: templates/model_advanced_form.html.twig inc/model.class.php:458
+msgid "Allow lines update"
+msgstr "Permitir actualización de líneas"
+
+#: templates/model_advanced_form.html.twig
+msgid "Advanced options"
+msgstr "Opciones avanzadas"
+
+#: templates/model_advanced_form.html.twig inc/model.class.php:473
+msgid "Allow creation of dropdowns (Except Entity)"
+msgstr "Permitir creación de menús desplegables (Excepto Entidad)"
+
+#: templates/model_advanced_form.html.twig inc/model.class.php:479
+msgid "Dates format"
+msgstr "Formato de fechas"
+
+#: templates/model_advanced_form.html.twig
+msgid "Allow update of existing fields"
+msgstr "Permitir actualización de campos existentes"
+
+#: templates/model_advanced_form.html.twig inc/model.class.php:486
+msgid "Float format"
+msgstr "Formato de número decimal"
+
+#: templates/model_advanced_form.html.twig inc/model.class.php:493
+msgid "Port unicity criteria"
+msgstr "Criterios de unicidad del puerto"
+
+#: templates/model_advanced_form.html.twig inc/model.class.php:533
+msgid "Replacing the value of multiline text fields"
+msgstr "Reemplazando el valor de los campos de texto multilínea"
+
+#: templates/infos_form.html.twig
+msgid "Additional information"
+msgstr "Información adicional"
+
+#: templates/infos_form.html.twig templates/info_add_form.html.twig
+msgid "Mandatory information"
+msgstr "Información obligatoria"
+
+#: templates/infos_form.html.twig
+#, php-format
+msgid "%d additional information"
+msgid_plural "%d additional information"
+msgstr[0] "%d información adicional"
+msgstr[1] "%d informaciones adicionales"
+msgstr[2] "%d informaciones adicionales"
+
+#: templates/infos_form.html.twig
+#, php-format
+msgid "%d mandatory information"
+msgid_plural "%d mandatory information"
+msgstr[0] "%d información obligatoria"
+msgstr[1] "%d informaciones obligatorias"
+msgstr[2] "%d informaciones obligatorias"
+
+#: templates/log_results.html.twig
+msgid "Number of lines processed"
+msgstr "Cantidad de líneas procesadas"
+
+#: templates/log_results.html.twig inc/model.class.php:1480
+msgid "Array of successful injections"
+msgstr "Listado de inyecciones exitosas"
+
+#: templates/log_results.html.twig inc/model.class.php:1483
+#: inc/model.class.php:1505
+msgid "Line"
+msgstr "Línea"
+
+#: templates/log_results.html.twig inc/model.class.php:1484
+#: inc/model.class.php:1507
+msgid "Data Import"
+msgstr "Importación de Datos"
+
+#: templates/log_results.html.twig inc/model.class.php:1485
+#: inc/model.class.php:1508
+msgid "Injection type"
+msgstr "Tipo de inyección"
+
+#: templates/log_results.html.twig inc/model.class.php:1486
+#: inc/model.class.php:1509
+msgid "Object Identifier"
+msgstr "Identificador del Objeto"
+
+#: templates/log_results.html.twig
+msgid "Array of failed injections"
+msgstr "Listado de inyecciones fallidas"
+
+#: templates/log_results.html.twig inc/model.class.php:1506
+#: inc/model.class.php:1526
+msgid "Data check"
+msgstr "Verificación de datos"
+
+#: templates/log_results.html.twig
+msgid "Global report"
+msgstr "Informe global"
+
+#: templates/log_results.html.twig
+msgid "Counter"
+msgstr "Contador"
+
+#: templates/infoadditionnalinfo.html.twig
+msgid "Complementary information"
+msgstr "Información complementaria"
+
+#: templates/infoadditionnalinfo.html.twig
+#: templates/clientinjection_upload_file.html.twig
+msgid "Choose a file"
+msgstr "Elegí un archivo"
+
+#: templates/infoadditionnalinfo.html.twig
+msgid "Download file sample"
+msgstr "Descargar archivo de ejemplo"
+
+#: templates/mappings_form.html.twig inc/dropdown.class.php:66
+#: inc/injectiontype.class.php:337 inc/model.class.php:729
+msgid "Mappings"
+msgstr "Mapeos"
+
+#: templates/mappings_form.html.twig
+msgid "Header of the file"
+msgstr "Encabezado del archivo"
+
+#: templates/mappings_form.html.twig
+msgid "Link field"
+msgstr "Campo de enlace"
+
+#: templates/mappings_form.html.twig
+#, php-format
+msgid "%d mapped field"
+msgid_plural "%d mapped fields"
+msgstr[0] "%d campo mapeado"
+msgstr[1] "%d campos mapeados"
+msgstr[2] "%d campos mapeados"
+
+#: templates/mappings_form.html.twig
+#, php-format
+msgid "%d link field"
+msgid_plural "%d link fields"
+msgstr[0] "%d campo de vínculo"
+msgstr[1] "%d campos de vínculo"
+msgstr[2] "%d campos de vínculo"
+
+#: templates/mappings_form.html.twig
+msgid "See original file"
+msgstr "Ver archivo original"
+
+#: templates/clientinjection_upload_file.html.twig inc/dropdown.class.php:66
+#: inc/model.class.php:726
+msgid "File to inject"
+msgstr "Archivo a inyectar"
+
+#: templates/clientinjection_upload_file.html.twig
+msgid "File encoding"
+msgstr "Codificación del archivo"
+
+#: templates/clientinjection_upload_file.html.twig
+msgid "Warning : existing mapped column will be overridden"
+msgstr "Advertencia : la columna mapeada existente será sobrescrita"
+
+#: templates/clientinjection_upload_file.html.twig
+msgid ""
+"Watch out, you're about to inject data into GLPI. Are you sure you want to "
+"do it ?"
+msgstr ""
+"Cuidado, estás a punto de inyectar datos en GLPI. ¿Estás seguro/a de que "
+"querés hacerlo?"
+
+#: templates/info_add_form.html.twig
+msgid "Add an additional information"
+msgstr "Agregar una información adicional"
+
+#: templates/clientinjection_injection.html.twig
+#: templates/clientinjection.html.twig
+msgid "Model"
+msgstr "Modelo"
+
+#: templates/clientinjection_injection.html.twig inc/profile.class.php:46
+#: inc/menu.class.php:56 inc/menu.class.php:57 inc/menu.class.php:61
+msgid "Injection of the file"
+msgstr "Inyección del archivo"
+
+#: templates/clientinjection_injection.html.twig
+msgid " lines"
+msgstr " líneas"
+
+#: templates/clientinjection_injection.html.twig
+msgid "Error"
+msgstr "Error"
+
+#: templates/clientinjection_injection.html.twig
+msgid "Import progress"
+msgstr "Progreso de la importación"
+
+#: templates/clientinjection.html.twig
+msgid "Client Injection Configuration"
+msgstr "Configuración de Inyección del Cliente"
+
+#: templates/clientinjection.html.twig
+msgid "No model currently available"
+msgstr "Ningún modelo disponible actualmente"
+
+#: templates/clientinjection.html.twig
+msgid "You can start the model creation by hitting the button"
+msgstr "Podés iniciar la creación del modelo presionando el botón"
+
+#: templates/clientinjection.html.twig
+msgid "No model available"
+msgstr "No hay un ningún modelo disponible"
 
 #: templates/clientinjection_result.html.twig
 msgid "Injection's results"
@@ -50,27 +296,6 @@ msgstr "Exportar el registro"
 msgid "Finish"
 msgstr "Finalizar"
 
-#: templates/clientinjection.html.twig
-msgid "Client Injection Configuration"
-msgstr "Configuración de Inyección del Cliente"
-
-#: templates/clientinjection.html.twig
-#: templates/clientinjection_injection.html.twig
-msgid "Model"
-msgstr "Modelo"
-
-#: templates/clientinjection.html.twig
-msgid "No model currently available"
-msgstr "Ningún modelo disponible actualmente"
-
-#: templates/clientinjection.html.twig
-msgid "You can start the model creation by hitting the button"
-msgstr "Podés iniciar la creación del modelo presionando el botón"
-
-#: templates/clientinjection.html.twig
-msgid "No model available"
-msgstr "No hay un ningún modelo disponible"
-
 #: templates/model_validation_form.html.twig
 msgid "Validation"
 msgstr "Validación"
@@ -79,138 +304,6 @@ msgstr "Validación"
 msgctxt "button"
 msgid "Validate the model"
 msgstr "Validar el modelo"
-
-#: templates/clientinjection_upload_file.html.twig inc/dropdown.class.php:66
-#: inc/model.class.php:749
-msgid "File to inject"
-msgstr "Archivo a inyectar"
-
-#: templates/clientinjection_upload_file.html.twig
-#: templates/infoadditionnalinfo.html.twig
-msgid "Choose a file"
-msgstr "Elegí un archivo"
-
-#: templates/clientinjection_upload_file.html.twig
-msgid "File encoding"
-msgstr "Codificación del archivo"
-
-#: templates/clientinjection_upload_file.html.twig
-msgid "Warning : existing mapped column will be overridden"
-msgstr "Advertencia : la columna mapeada existente será sobrescrita"
-
-#: templates/clientinjection_upload_file.html.twig
-msgid ""
-"Watch out, you're about to inject data into GLPI. Are you sure you want to "
-"do it ?"
-msgstr ""
-"Cuidado, estás a punto de inyectar datos en GLPI. ¿Estás seguro/a de que "
-"querés hacerlo?"
-
-#: templates/model_advanced_form.html.twig
-msgid "Model status"
-msgstr "Estado del modelo"
-
-#: templates/model_advanced_form.html.twig inc/model.class.php:487
-msgid "Type of data to import"
-msgstr "Tipo de datos a importar"
-
-#: templates/model_advanced_form.html.twig inc/model.class.php:473
-msgid "Allow lines creation"
-msgstr "Permitir creación de líneas"
-
-#: templates/model_advanced_form.html.twig inc/model.class.php:480
-msgid "Allow lines update"
-msgstr "Permitir actualización de líneas"
-
-#: templates/model_advanced_form.html.twig
-msgid "Advanced options"
-msgstr "Opciones avanzadas"
-
-#: templates/model_advanced_form.html.twig inc/model.class.php:495
-msgid "Allow creation of dropdowns (Except Entity)"
-msgstr "Permitir creación de menús desplegables (Excepto Entidad)"
-
-#: templates/model_advanced_form.html.twig inc/model.class.php:501
-msgid "Dates format"
-msgstr "Formato de fechas"
-
-#: templates/model_advanced_form.html.twig
-msgid "Allow update of existing fields"
-msgstr "Permitir actualización de campos existentes"
-
-#: templates/model_advanced_form.html.twig inc/model.class.php:508
-msgid "Float format"
-msgstr "Formato de número decimal"
-
-#: templates/model_advanced_form.html.twig inc/model.class.php:515
-msgid "Port unicity criteria"
-msgstr "Criterios de unicidad del puerto"
-
-#: templates/model_advanced_form.html.twig inc/model.class.php:555
-msgid "Replacing the value of multiline text fields"
-msgstr "Reemplazando el valor de los campos de texto multilínea"
-
-#: templates/clientinjection_injection.html.twig inc/profile.class.php:44
-#: inc/menu.class.php:56 inc/menu.class.php:57 inc/menu.class.php:61
-msgid "Injection of the file"
-msgstr "Inyección del archivo"
-
-#: templates/clientinjection_injection.html.twig
-msgid " lines"
-msgstr " líneas"
-
-#: templates/clientinjection_injection.html.twig
-msgid "Error"
-msgstr "Error"
-
-#: templates/clientinjection_injection.html.twig
-msgid "Import progress"
-msgstr "Progreso de la importación"
-
-#: templates/log_results.html.twig inc/model.class.php:1508
-msgid "Array of successful injections"
-msgstr "Listado de inyecciones exitosas"
-
-#: templates/log_results.html.twig inc/model.class.php:1511
-#: inc/model.class.php:1533
-msgid "Line"
-msgstr "Línea"
-
-#: templates/log_results.html.twig inc/model.class.php:1512
-#: inc/model.class.php:1535
-msgid "Data Import"
-msgstr "Importación de Datos"
-
-#: templates/log_results.html.twig inc/model.class.php:1513
-#: inc/model.class.php:1536
-msgid "Injection type"
-msgstr "Tipo de inyección"
-
-#: templates/log_results.html.twig inc/model.class.php:1514
-#: inc/model.class.php:1537
-msgid "Object Identifier"
-msgstr "Identificador del Objeto"
-
-#: templates/log_results.html.twig
-msgid "Array of failed injections"
-msgstr "Listado de inyecciones fallidas"
-
-#: templates/log_results.html.twig inc/model.class.php:1534
-#: inc/model.class.php:1554
-msgid "Data check"
-msgstr "Verificación de datos"
-
-#: templates/log_results.html.twig
-msgid "Global report"
-msgstr "Informe global"
-
-#: templates/log_results.html.twig
-msgid "Number of lines processed"
-msgstr "Cantidad de líneas procesadas"
-
-#: templates/log_results.html.twig
-msgid "Counter"
-msgstr "Contador"
 
 #: templates/modelcsv_additional_form.html.twig
 msgid "Specific file format options"
@@ -224,130 +317,35 @@ msgstr "Presencia de encabezado"
 msgid "File delimitor"
 msgstr "Delimitador de archivo"
 
-#: templates/mappings_form.html.twig front/popup.php:38
-msgid "See the file"
-msgstr "Ver el archivo"
+#: templates/components/mapping_table.html.twig
+#, php-format
+msgid "%d conflict"
+msgid_plural "%d conflicts"
+msgstr[0] "%d conflicto"
+msgstr[1] "%d conflictos"
+msgstr[2] "%d conflictos"
 
-#: templates/mappings_form.html.twig
-msgid "Header of the file"
-msgstr "Encabezado del archivo"
-
-#: templates/mappings_form.html.twig inc/info.class.php:107
-#: inc/info.class.php:164
+#: templates/components/mapping_table.html.twig
 msgid "Tables"
 msgstr "Tablas"
 
-#: templates/mappings_form.html.twig
-msgid "Link field"
-msgstr "Campo de enlace"
+#: inc/profile.class.php:42
+msgid "Model management"
+msgstr "Gestión de modelos"
 
-#: templates/infoadditionnalinfo.html.twig
-msgid "Complementary information"
-msgstr "Información complementaria"
+#: inc/profile.class.php:73 inc/menu.class.php:38 setup.php:96
+#: front/clientinjection.form.php:34
+msgid "Data injection"
+msgstr "Inyección de datos"
 
-#: templates/infoadditionnalinfo.html.twig
-msgid "Download file sample"
-msgstr "Descargar archivo de ejemplo"
-
-#: inc/computerinjection.class.php:78
-msgid "Antivirus name"
-msgstr "Nombre del antivirus"
-
-#: inc/commoninjectionlib.class.php:293
-msgid "No mandatory field is defined for this model"
-msgstr "No se definió ningún campo obligatorio para este modelo"
-
-#: inc/commoninjectionlib.class.php:2350
-msgid "Add from CSV file"
-msgstr "Agregar desde archivo CSV"
-
-#: inc/commoninjectionlib.class.php:2350
-msgid "Update from CSV file"
-msgstr "Actualizar desde archivo CSV"
-
-#: inc/commoninjectionlib.class.php:2389
-msgid "No right to import data"
-msgstr "Sin permiso para importar datos"
-
-#: inc/commoninjectionlib.class.php:2393
-msgid "No right to update data"
-msgstr "Sin permiso para actualizar datos"
-
-#: inc/commoninjectionlib.class.php:2397
-msgid "Size of the inserted value is to expansive"
-msgstr "El tamaño del valor insertado es demasiado grande"
-
-#: inc/commoninjectionlib.class.php:2401
-msgid "Import not allowed"
-msgstr "Importación no permitida"
-
-#: inc/commoninjectionlib.class.php:2405
-msgid "Item not created: the following field is not mapped or is empty"
-msgstr ""
-"No se creó el elemento: el siguiente campo no está mapeado o está vacío"
-
-#: inc/commoninjectionlib.class.php:2409
-msgid "Network port not connected: no matching network equipment port found"
-msgstr ""
-"Puerto de red no conectado: no se encontró ningún puerto coincidente en el "
-"equipo de red"
-
-#: inc/commoninjectionlib.class.php:2413
-msgid "Network port not connected: several network equipment ports match"
-msgstr ""
-"Puerto de red no conectado: varios puertos del equipo de red coinciden"
-
-#: inc/commoninjectionlib.class.php:2417
-msgid ""
-"Network port not connected: the network equipment port is already connected "
-"to another port"
-msgstr ""
-"Puerto de red no conectado: el puerto del equipo de red ya está conectado a "
-"otro puerto"
-
-#: inc/commoninjectionlib.class.php:2421
-msgid "Import failed"
-msgstr "Importación fallida"
-
-#: inc/commoninjectionlib.class.php:2425
-msgid "At least one mandatory field is not present"
-msgstr "Al menos un campo obligatorio no está presente"
-
-#: inc/commoninjectionlib.class.php:2429
-msgid "Data to insert are correct"
-msgstr "Los datos a insertar son correctos"
-
-#: inc/commoninjectionlib.class.php:2433
-msgid "One data is not the good type"
-msgstr "Un dato no es del tipo correcto"
-
-#: inc/commoninjectionlib.class.php:2437
-msgid "Warning"
-msgstr "Advertencia"
-
-#: inc/commoninjectionlib.class.php:2441
-msgid "Data not found"
-msgstr "Datos no encontrados"
-
-#: inc/commoninjectionlib.class.php:2445 inc/model.class.php:1392
-msgid "Undetermined"
-msgstr "Indeterminado"
-
-#: inc/clientinjection.class.php:121
-msgid "Launch the import"
-msgstr "Iniciar la importación"
-
-#: inc/clientinjection.class.php:411
-msgid "Unable to generate the error file"
-msgstr "No se puede generar el archivo de errores"
-
-#: inc/injectiontype.class.php:156
-msgid "-------Choose a table-------"
-msgstr "-------Elegir una tabla-------"
-
-#: inc/injectiontype.class.php:228
-msgid "-------Choose a field-------"
-msgstr "-------Elegir un campo-------"
+#: inc/contractinjection.class.php:153 inc/contractinjection.class.php:161
+#: inc/contractinjection.class.php:169 inc/contractinjection.class.php:177
+#, php-format
+msgid "%d month"
+msgid_plural "%d months"
+msgstr[0] "%d mes"
+msgstr[1] "%d meses"
+msgstr[2] "%d meses"
 
 #: inc/dropdown.class.php:35
 msgid "dd-mm-yyyy"
@@ -373,10 +371,6 @@ msgstr "1 234,56"
 msgid "1,234.56"
 msgstr "1,234.56"
 
-#: inc/dropdown.class.php:66 inc/model.class.php:752
-msgid "Mappings"
-msgstr "Mapeos"
-
 #: inc/dropdown.class.php:100
 msgid "Automatic detection"
 msgstr "Detección automática"
@@ -389,69 +383,149 @@ msgstr "UTF-8"
 msgid "ISO8859-1"
 msgstr "ISO8859-1"
 
-#: inc/profile.class.php:40
-msgid "Model management"
-msgstr "Gestión de modelos"
-
-#: inc/profile.class.php:71 inc/menu.class.php:38 setup.php:96
-#: front/clientinjection.form.php:34
-msgid "Data injection"
-msgstr "Inyección de datos"
-
 #: inc/networkequipmentinjection.class.php:76
 msgid "Number of ports"
 msgstr "Cantidad de puertos"
 
-#: inc/networkportinjection.class.php:94
-msgid "Port MAC address"
-msgstr "Dirección MAC del puerto"
+#: inc/clientinjection.class.php:122
+msgid "Launch the import"
+msgstr "Iniciar la importación"
+
+#: inc/clientinjection.class.php:410
+msgid "Unable to generate the error file"
+msgstr "No se puede generar el archivo de errores"
+
+#: inc/injectiontype.class.php:335
+#, php-format
+msgid "This field is also used in %s"
+msgstr "Este campo también se usa en %s"
+
+#: inc/injectiontype.class.php:338 inc/model.class.php:731
+msgid "Additional Information"
+msgstr "Información Adicional"
 
 #: inc/phoneinjection.class.php:71
 msgid "Domain name"
 msgstr "Nombre de dominio"
 
-#: inc/info.class.php:109 inc/info.class.php:166
-msgid "Mandatory information"
-msgstr "Información obligatoria"
+#: inc/computerinjection.class.php:78
+msgid "Antivirus name"
+msgstr "Nombre del antivirus"
 
-#: inc/info.class.php:165
-msgid "Fields"
-msgstr "Campos"
+#: inc/commoninjectionlib.class.php:293
+msgid "No mandatory field is defined for this model"
+msgstr "No se definió ningún campo obligatorio para este modelo"
 
-#: inc/model.class.php:754
-msgid "Additional Information"
-msgstr "Información Adicional"
+#: inc/commoninjectionlib.class.php:2411
+msgid "Add from CSV file"
+msgstr "Agregar desde archivo CSV"
 
-#: inc/model.class.php:781
+#: inc/commoninjectionlib.class.php:2411
+msgid "Update from CSV file"
+msgstr "Actualizar desde archivo CSV"
+
+#: inc/commoninjectionlib.class.php:2450
+msgid "No right to import data"
+msgstr "Sin permiso para importar datos"
+
+#: inc/commoninjectionlib.class.php:2454
+msgid "No right to update data"
+msgstr "Sin permiso para actualizar datos"
+
+#: inc/commoninjectionlib.class.php:2458
+msgid "Size of the inserted value is to expansive"
+msgstr "El tamaño del valor insertado es demasiado grande"
+
+#: inc/commoninjectionlib.class.php:2462
+msgid "Import not allowed"
+msgstr "Importación no permitida"
+
+#: inc/commoninjectionlib.class.php:2466
+msgid "Item not created: the following field is not mapped or is empty"
+msgstr ""
+"No se creó el elemento: el siguiente campo no está mapeado o está vacío"
+
+#: inc/commoninjectionlib.class.php:2470
+msgid "Network port not connected: no matching network equipment port found"
+msgstr ""
+"Puerto de red no conectado: no se encontró ningún puerto coincidente en el "
+"equipo de red"
+
+#: inc/commoninjectionlib.class.php:2474
+msgid "Network port not connected: several network equipment ports match"
+msgstr ""
+"Puerto de red no conectado: varios puertos del equipo de red coinciden"
+
+#: inc/commoninjectionlib.class.php:2478
+msgid ""
+"Network port not connected: the network equipment port is already connected "
+"to another port"
+msgstr ""
+"Puerto de red no conectado: el puerto del equipo de red ya está conectado a "
+"otro puerto"
+
+#: inc/commoninjectionlib.class.php:2482
+msgid "Import failed"
+msgstr "Importación fallida"
+
+#: inc/commoninjectionlib.class.php:2486
+msgid "At least one mandatory field is not present"
+msgstr "Al menos un campo obligatorio no está presente"
+
+#: inc/commoninjectionlib.class.php:2490
+msgid "Data to insert are correct"
+msgstr "Los datos a insertar son correctos"
+
+#: inc/commoninjectionlib.class.php:2494
+msgid "One data is not the good type"
+msgstr "Un dato no es del tipo correcto"
+
+#: inc/commoninjectionlib.class.php:2498
+msgid "Warning"
+msgstr "Advertencia"
+
+#: inc/commoninjectionlib.class.php:2502
+msgid "Data not found"
+msgstr "Datos no encontrados"
+
+#: inc/commoninjectionlib.class.php:2506 inc/model.class.php:1364
+msgid "Undetermined"
+msgstr "Indeterminado"
+
+#: inc/networkportinjection.class.php:94
+msgid "Port MAC address"
+msgstr "Dirección MAC del puerto"
+
+#: inc/model.class.php:763
 msgid "Load this file"
 msgstr "Cargar este archivo"
 
-#: inc/model.class.php:865
+#: inc/model.class.php:847
 msgid "Please enter a name for the model"
 msgstr "Por favor, ingresá un nombre para el modelo"
 
-#: inc/model.class.php:968
+#: inc/model.class.php:950
 #, php-format
 msgid "Impossible to copy the file in %s"
 msgstr "Imposible copiar el archivo en %s"
 
-#: inc/model.class.php:979
+#: inc/model.class.php:961
 msgid "File format is wrong"
 msgstr "El formato del archivo es incorrecto"
 
-#: inc/model.class.php:980
+#: inc/model.class.php:962
 msgid "Extension csv required"
 msgstr "Se requiere extensión csv"
 
-#: inc/model.class.php:1099
+#: inc/model.class.php:1081
 msgid "The file is ok."
 msgstr "El archivo es correcto."
 
-#: inc/model.class.php:1123
+#: inc/model.class.php:1105
 msgid "The number of columns of the file is incorrect."
 msgstr "La cantidad de columnas del archivo es incorrecta."
 
-#: inc/model.class.php:1125
+#: inc/model.class.php:1107
 #, php-format
 msgid "%d awaited column"
 msgid_plural "%d awaited columns"
@@ -459,41 +533,32 @@ msgstr[0] "%d columna esperada"
 msgstr[1] "%d columnas esperadas"
 msgstr[2] "%d columnas esperadas"
 
-#: inc/model.class.php:1174
+#: inc/model.class.php:1156
 msgid "At least one column is incorrect"
 msgstr "Al menos una columna es incorrecta"
 
-#: inc/model.class.php:1182
+#: inc/model.class.php:1164
 msgid "Into the file"
 msgstr "En el archivo"
 
-#: inc/model.class.php:1187
+#: inc/model.class.php:1169
 msgid "From the model"
 msgstr "Del modelo"
 
-#: inc/model.class.php:1499 front/popup.php:47
+#: inc/model.class.php:1471 front/popup.php:47
 msgid "Data injection report"
 msgstr "Informe de inyección de datos"
 
-#: inc/model.class.php:1530
+#: inc/model.class.php:1502
 msgid "Array of unsuccessful injections"
 msgstr "Listado de inyecciones no exitosas"
-
-#: inc/contractinjection.class.php:153 inc/contractinjection.class.php:161
-#: inc/contractinjection.class.php:169 inc/contractinjection.class.php:177
-#, php-format
-msgid "%d month"
-msgid_plural "%d months"
-msgstr[0] "%d mes"
-msgstr[1] "%d meses"
-msgstr[2] "%d meses"
-
-#: front/model.form.php:87 front/clientinjection.form.php:88
-msgid ""
-"The file could not be found (Maybe it exceeds the maximum size allowed)"
-msgstr ""
-"No se pudo encontrar el archivo (Tal vez excede el tamaño máximo permitido)"
 
 #: front/clientinjection.form.php:52
 msgid "One mandatory field is not filled"
 msgstr "No se completó un campo obligatorio"
+
+#: front/clientinjection.form.php:88 front/model.form.php:87
+msgid ""
+"The file could not be found (Maybe it exceeds the maximum size allowed)"
+msgstr ""
+"No se pudo encontrar el archivo (Tal vez excede el tamaño máximo permitido)"
