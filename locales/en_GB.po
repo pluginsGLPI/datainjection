@@ -1,14 +1,14 @@
 # English translations for PACKAGE package.
-# Copyright (C) 2026 THE PACKAGE'S COPYRIGHT HOLDER
+# Copyright (C) 2027 THE PACKAGE'S COPYRIGHT HOLDER
 # This file is distributed under the same license as the PACKAGE package.
-# Automatically generated, 2026.
+# Automatically generated, 2027.
 #
 msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-27 06:24+0000\n"
-"PO-Revision-Date: 2026-11-27 06:24+0000\n"
+"POT-Creation-Date: 2027-01-01 05:06+0000\n"
+"PO-Revision-Date: 2027-01-01 05:06+0000\n"
 "Last-Translator: Automatically generated\n"
 "Language-Team: none\n"
 "Language: en_GB\n"
@@ -16,6 +16,246 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#: templates/preview_mappings.html.twig front/popup.php:38
+msgid "See the file"
+msgstr "See the file"
+
+#: templates/preview_mappings.html.twig templates/mappings_form.html.twig
+#, php-format
+msgid "%d column"
+msgid_plural "%d columns"
+msgstr[0] "%d column"
+msgstr[1] "%d columns"
+
+#: templates/preview_mappings.html.twig templates/log_results.html.twig
+#, php-format
+msgid "%d line"
+msgid_plural "%d lines"
+msgstr[0] "%d line"
+msgstr[1] "%d lines"
+
+#: templates/preview_mappings.html.twig
+msgid "No data to display"
+msgstr "No data to display"
+
+#: templates/model_advanced_form.html.twig
+msgid "Model status"
+msgstr "Model status"
+
+#: templates/model_advanced_form.html.twig inc/model.class.php:465
+msgid "Type of data to import"
+msgstr "Type of data to import"
+
+#: templates/model_advanced_form.html.twig inc/model.class.php:451
+msgid "Allow lines creation"
+msgstr "Allow lines creation"
+
+#: templates/model_advanced_form.html.twig inc/model.class.php:458
+msgid "Allow lines update"
+msgstr "Allow lines update"
+
+#: templates/model_advanced_form.html.twig
+msgid "Advanced options"
+msgstr "Advanced options"
+
+#: templates/model_advanced_form.html.twig inc/model.class.php:473
+msgid "Allow creation of dropdowns (Except Entity)"
+msgstr "Allow creation of dropdowns (Except Entity)"
+
+#: templates/model_advanced_form.html.twig inc/model.class.php:479
+msgid "Dates format"
+msgstr "Dates format"
+
+#: templates/model_advanced_form.html.twig
+msgid "Allow update of existing fields"
+msgstr "Allow update of existing fields"
+
+#: templates/model_advanced_form.html.twig inc/model.class.php:486
+msgid "Float format"
+msgstr "Float format"
+
+#: templates/model_advanced_form.html.twig inc/model.class.php:493
+msgid "Port unicity criteria"
+msgstr "Port unicity criteria"
+
+#: templates/model_advanced_form.html.twig inc/model.class.php:533
+msgid "Replacing the value of multiline text fields"
+msgstr "Replacing the value of multiline text fields"
+
+#: templates/infos_form.html.twig
+msgid "Additional information"
+msgstr "Additional information"
+
+#: templates/infos_form.html.twig templates/info_add_form.html.twig
+msgid "Mandatory information"
+msgstr "Mandatory information"
+
+#: templates/infos_form.html.twig
+#, php-format
+msgid "%d additional information"
+msgid_plural "%d additional information"
+msgstr[0] "%d additional information"
+msgstr[1] "%d additional information"
+
+#: templates/infos_form.html.twig
+#, php-format
+msgid "%d mandatory information"
+msgid_plural "%d mandatory information"
+msgstr[0] "%d mandatory information"
+msgstr[1] "%d mandatory information"
+
+#: templates/log_results.html.twig
+msgid "Number of lines processed"
+msgstr "Number of lines processed"
+
+#: templates/log_results.html.twig inc/model.class.php:1480
+msgid "Array of successful injections"
+msgstr "Array of successful injections"
+
+#: templates/log_results.html.twig inc/model.class.php:1483
+#: inc/model.class.php:1505
+msgid "Line"
+msgstr "Line"
+
+#: templates/log_results.html.twig inc/model.class.php:1484
+#: inc/model.class.php:1507
+msgid "Data Import"
+msgstr "Data Import"
+
+#: templates/log_results.html.twig inc/model.class.php:1485
+#: inc/model.class.php:1508
+msgid "Injection type"
+msgstr "Injection type"
+
+#: templates/log_results.html.twig inc/model.class.php:1486
+#: inc/model.class.php:1509
+msgid "Object Identifier"
+msgstr "Object Identifier"
+
+#: templates/log_results.html.twig
+msgid "Array of failed injections"
+msgstr "Array of failed injections"
+
+#: templates/log_results.html.twig inc/model.class.php:1506
+#: inc/model.class.php:1526
+msgid "Data check"
+msgstr "Data check"
+
+#: templates/log_results.html.twig
+msgid "Global report"
+msgstr "Global report"
+
+#: templates/log_results.html.twig
+msgid "Counter"
+msgstr "Counter"
+
+#: templates/infoadditionnalinfo.html.twig
+msgid "Complementary information"
+msgstr "Complementary information"
+
+#: templates/infoadditionnalinfo.html.twig
+#: templates/clientinjection_upload_file.html.twig
+msgid "Choose a file"
+msgstr "Choose a file"
+
+#: templates/infoadditionnalinfo.html.twig
+msgid "Download file sample"
+msgstr "Download file sample"
+
+#: templates/mappings_form.html.twig inc/dropdown.class.php:66
+#: inc/injectiontype.class.php:337 inc/model.class.php:729
+msgid "Mappings"
+msgstr "Mappings"
+
+#: templates/mappings_form.html.twig
+msgid "Header of the file"
+msgstr "Header of the file"
+
+#: templates/mappings_form.html.twig
+msgid "Link field"
+msgstr "Link field"
+
+#: templates/mappings_form.html.twig
+#, php-format
+msgid "%d mapped field"
+msgid_plural "%d mapped fields"
+msgstr[0] "%d mapped field"
+msgstr[1] "%d mapped fields"
+
+#: templates/mappings_form.html.twig
+#, php-format
+msgid "%d link field"
+msgid_plural "%d link fields"
+msgstr[0] "%d link field"
+msgstr[1] "%d link fields"
+
+#: templates/mappings_form.html.twig
+msgid "See original file"
+msgstr "See original file"
+
+#: templates/clientinjection_upload_file.html.twig inc/dropdown.class.php:66
+#: inc/model.class.php:726
+msgid "File to inject"
+msgstr "File to inject"
+
+#: templates/clientinjection_upload_file.html.twig
+msgid "File encoding"
+msgstr "File encoding"
+
+#: templates/clientinjection_upload_file.html.twig
+msgid "Warning : existing mapped column will be overridden"
+msgstr "Warning : existing mapped column will be overridden"
+
+#: templates/clientinjection_upload_file.html.twig
+msgid ""
+"Watch out, you're about to inject data into GLPI. Are you sure you want to "
+"do it ?"
+msgstr ""
+"Watch out, you're about to inject data into GLPI. Are you sure you want to "
+"do it ?"
+
+#: templates/info_add_form.html.twig
+msgid "Add an additional information"
+msgstr "Add an additional information"
+
+#: templates/clientinjection_injection.html.twig
+#: templates/clientinjection.html.twig
+msgid "Model"
+msgstr "Model"
+
+#: templates/clientinjection_injection.html.twig inc/profile.class.php:46
+#: inc/menu.class.php:56 inc/menu.class.php:57 inc/menu.class.php:61
+msgid "Injection of the file"
+msgstr "Injection of the file"
+
+#: templates/clientinjection_injection.html.twig
+msgid " lines"
+msgstr " lines"
+
+#: templates/clientinjection_injection.html.twig
+msgid "Error"
+msgstr "Error"
+
+#: templates/clientinjection_injection.html.twig
+msgid "Import progress"
+msgstr "Import progress"
+
+#: templates/clientinjection.html.twig
+msgid "Client Injection Configuration"
+msgstr "Client Injection Configuration"
+
+#: templates/clientinjection.html.twig
+msgid "No model currently available"
+msgstr "No model currently available"
+
+#: templates/clientinjection.html.twig
+msgid "You can start the model creation by hitting the button"
+msgstr "You can start the model creation by hitting the button"
+
+#: templates/clientinjection.html.twig
+msgid "No model available"
+msgstr "No model available"
 
 #: templates/clientinjection_result.html.twig
 msgid "Injection's results"
@@ -45,27 +285,6 @@ msgstr "Export the log"
 msgid "Finish"
 msgstr "Finish"
 
-#: templates/clientinjection.html.twig
-msgid "Client Injection Configuration"
-msgstr "Client Injection Configuration"
-
-#: templates/clientinjection.html.twig
-#: templates/clientinjection_injection.html.twig
-msgid "Model"
-msgstr "Model"
-
-#: templates/clientinjection.html.twig
-msgid "No model currently available"
-msgstr "No model currently available"
-
-#: templates/clientinjection.html.twig
-msgid "You can start the model creation by hitting the button"
-msgstr "You can start the model creation by hitting the button"
-
-#: templates/clientinjection.html.twig
-msgid "No model available"
-msgstr "No model available"
-
 #: templates/model_validation_form.html.twig
 msgid "Validation"
 msgstr "Validation"
@@ -74,138 +293,6 @@ msgstr "Validation"
 msgctxt "button"
 msgid "Validate the model"
 msgstr "Validate the model"
-
-#: templates/clientinjection_upload_file.html.twig inc/dropdown.class.php:66
-#: inc/model.class.php:749
-msgid "File to inject"
-msgstr "File to inject"
-
-#: templates/clientinjection_upload_file.html.twig
-#: templates/infoadditionnalinfo.html.twig
-msgid "Choose a file"
-msgstr "Choose a file"
-
-#: templates/clientinjection_upload_file.html.twig
-msgid "File encoding"
-msgstr "File encoding"
-
-#: templates/clientinjection_upload_file.html.twig
-msgid "Warning : existing mapped column will be overridden"
-msgstr "Warning : existing mapped column will be overridden"
-
-#: templates/clientinjection_upload_file.html.twig
-msgid ""
-"Watch out, you're about to inject data into GLPI. Are you sure you want to "
-"do it ?"
-msgstr ""
-"Watch out, you're about to inject data into GLPI. Are you sure you want to "
-"do it ?"
-
-#: templates/model_advanced_form.html.twig
-msgid "Model status"
-msgstr "Model status"
-
-#: templates/model_advanced_form.html.twig inc/model.class.php:487
-msgid "Type of data to import"
-msgstr "Type of data to import"
-
-#: templates/model_advanced_form.html.twig inc/model.class.php:473
-msgid "Allow lines creation"
-msgstr "Allow lines creation"
-
-#: templates/model_advanced_form.html.twig inc/model.class.php:480
-msgid "Allow lines update"
-msgstr "Allow lines update"
-
-#: templates/model_advanced_form.html.twig
-msgid "Advanced options"
-msgstr "Advanced options"
-
-#: templates/model_advanced_form.html.twig inc/model.class.php:495
-msgid "Allow creation of dropdowns (Except Entity)"
-msgstr "Allow creation of dropdowns (Except Entity)"
-
-#: templates/model_advanced_form.html.twig inc/model.class.php:501
-msgid "Dates format"
-msgstr "Dates format"
-
-#: templates/model_advanced_form.html.twig
-msgid "Allow update of existing fields"
-msgstr "Allow update of existing fields"
-
-#: templates/model_advanced_form.html.twig inc/model.class.php:508
-msgid "Float format"
-msgstr "Float format"
-
-#: templates/model_advanced_form.html.twig inc/model.class.php:515
-msgid "Port unicity criteria"
-msgstr "Port unicity criteria"
-
-#: templates/model_advanced_form.html.twig inc/model.class.php:555
-msgid "Replacing the value of multiline text fields"
-msgstr "Replacing the value of multiline text fields"
-
-#: templates/clientinjection_injection.html.twig inc/profile.class.php:44
-#: inc/menu.class.php:56 inc/menu.class.php:57 inc/menu.class.php:61
-msgid "Injection of the file"
-msgstr "Injection of the file"
-
-#: templates/clientinjection_injection.html.twig
-msgid " lines"
-msgstr " lines"
-
-#: templates/clientinjection_injection.html.twig
-msgid "Error"
-msgstr "Error"
-
-#: templates/clientinjection_injection.html.twig
-msgid "Import progress"
-msgstr "Import progress"
-
-#: templates/log_results.html.twig inc/model.class.php:1508
-msgid "Array of successful injections"
-msgstr "Array of successful injections"
-
-#: templates/log_results.html.twig inc/model.class.php:1511
-#: inc/model.class.php:1533
-msgid "Line"
-msgstr "Line"
-
-#: templates/log_results.html.twig inc/model.class.php:1512
-#: inc/model.class.php:1535
-msgid "Data Import"
-msgstr "Data Import"
-
-#: templates/log_results.html.twig inc/model.class.php:1513
-#: inc/model.class.php:1536
-msgid "Injection type"
-msgstr "Injection type"
-
-#: templates/log_results.html.twig inc/model.class.php:1514
-#: inc/model.class.php:1537
-msgid "Object Identifier"
-msgstr "Object Identifier"
-
-#: templates/log_results.html.twig
-msgid "Array of failed injections"
-msgstr "Array of failed injections"
-
-#: templates/log_results.html.twig inc/model.class.php:1534
-#: inc/model.class.php:1554
-msgid "Data check"
-msgstr "Data check"
-
-#: templates/log_results.html.twig
-msgid "Global report"
-msgstr "Global report"
-
-#: templates/log_results.html.twig
-msgid "Number of lines processed"
-msgstr "Number of lines processed"
-
-#: templates/log_results.html.twig
-msgid "Counter"
-msgstr "Counter"
 
 #: templates/modelcsv_additional_form.html.twig
 msgid "Specific file format options"
@@ -219,126 +306,33 @@ msgstr "Header's presence"
 msgid "File delimitor"
 msgstr "File delimitor"
 
-#: templates/mappings_form.html.twig front/popup.php:38
-msgid "See the file"
-msgstr "See the file"
+#: templates/components/mapping_table.html.twig
+#, php-format
+msgid "%d conflict"
+msgid_plural "%d conflicts"
+msgstr[0] "%d conflict"
+msgstr[1] "%d conflicts"
 
-#: templates/mappings_form.html.twig
-msgid "Header of the file"
-msgstr "Header of the file"
-
-#: templates/mappings_form.html.twig inc/info.class.php:107
-#: inc/info.class.php:164
+#: templates/components/mapping_table.html.twig
 msgid "Tables"
 msgstr "Tables"
 
-#: templates/mappings_form.html.twig
-msgid "Link field"
-msgstr "Link field"
+#: inc/profile.class.php:42
+msgid "Model management"
+msgstr "Model management"
 
-#: templates/infoadditionnalinfo.html.twig
-msgid "Complementary information"
-msgstr "Complementary information"
+#: inc/profile.class.php:73 inc/menu.class.php:38 setup.php:96
+#: front/clientinjection.form.php:34
+msgid "Data injection"
+msgstr "Data injection"
 
-#: templates/infoadditionnalinfo.html.twig
-msgid "Download file sample"
-msgstr "Download file sample"
-
-#: inc/computerinjection.class.php:78
-msgid "Antivirus name"
-msgstr "Antivirus name"
-
-#: inc/commoninjectionlib.class.php:293
-msgid "No mandatory field is defined for this model"
-msgstr "No mandatory field is defined for this model"
-
-#: inc/commoninjectionlib.class.php:2350
-msgid "Add from CSV file"
-msgstr "Add from CSV file"
-
-#: inc/commoninjectionlib.class.php:2350
-msgid "Update from CSV file"
-msgstr "Update from CSV file"
-
-#: inc/commoninjectionlib.class.php:2389
-msgid "No right to import data"
-msgstr "No right to import data"
-
-#: inc/commoninjectionlib.class.php:2393
-msgid "No right to update data"
-msgstr "No right to update data"
-
-#: inc/commoninjectionlib.class.php:2397
-msgid "Size of the inserted value is to expansive"
-msgstr "Size of the inserted value is to expansive"
-
-#: inc/commoninjectionlib.class.php:2401
-msgid "Import not allowed"
-msgstr "Import not allowed"
-
-#: inc/commoninjectionlib.class.php:2405
-msgid "Item not created: the following field is not mapped or is empty"
-msgstr "Item not created: the following field is not mapped or is empty"
-
-#: inc/commoninjectionlib.class.php:2409
-msgid "Network port not connected: no matching network equipment port found"
-msgstr "Network port not connected: no matching network equipment port found"
-
-#: inc/commoninjectionlib.class.php:2413
-msgid "Network port not connected: several network equipment ports match"
-msgstr "Network port not connected: several network equipment ports match"
-
-#: inc/commoninjectionlib.class.php:2417
-msgid ""
-"Network port not connected: the network equipment port is already connected "
-"to another port"
-msgstr ""
-"Network port not connected: the network equipment port is already connected "
-"to another port"
-
-#: inc/commoninjectionlib.class.php:2421
-msgid "Import failed"
-msgstr "Import failed"
-
-#: inc/commoninjectionlib.class.php:2425
-msgid "At least one mandatory field is not present"
-msgstr "At least one mandatory field is not present"
-
-#: inc/commoninjectionlib.class.php:2429
-msgid "Data to insert are correct"
-msgstr "Data to insert are correct"
-
-#: inc/commoninjectionlib.class.php:2433
-msgid "One data is not the good type"
-msgstr "One data is not the good type"
-
-#: inc/commoninjectionlib.class.php:2437
-msgid "Warning"
-msgstr "Warning"
-
-#: inc/commoninjectionlib.class.php:2441
-msgid "Data not found"
-msgstr "Data not found"
-
-#: inc/commoninjectionlib.class.php:2445 inc/model.class.php:1392
-msgid "Undetermined"
-msgstr "Undetermined"
-
-#: inc/clientinjection.class.php:121
-msgid "Launch the import"
-msgstr "Launch the import"
-
-#: inc/clientinjection.class.php:411
-msgid "Unable to generate the error file"
-msgstr "Unable to generate the error file"
-
-#: inc/injectiontype.class.php:156
-msgid "-------Choose a table-------"
-msgstr "-------Choose a table-------"
-
-#: inc/injectiontype.class.php:228
-msgid "-------Choose a field-------"
-msgstr "-------Choose a field-------"
+#: inc/contractinjection.class.php:153 inc/contractinjection.class.php:161
+#: inc/contractinjection.class.php:169 inc/contractinjection.class.php:177
+#, php-format
+msgid "%d month"
+msgid_plural "%d months"
+msgstr[0] "%d month"
+msgstr[1] "%d months"
 
 #: inc/dropdown.class.php:35
 msgid "dd-mm-yyyy"
@@ -364,10 +358,6 @@ msgstr "1 234,56"
 msgid "1,234.56"
 msgstr "1,234.56"
 
-#: inc/dropdown.class.php:66 inc/model.class.php:752
-msgid "Mappings"
-msgstr "Mappings"
-
 #: inc/dropdown.class.php:100
 msgid "Automatic detection"
 msgstr "Automatic detection"
@@ -380,108 +370,176 @@ msgstr "UTF-8"
 msgid "ISO8859-1"
 msgstr "ISO8859-1"
 
-#: inc/profile.class.php:40
-msgid "Model management"
-msgstr "Model management"
-
-#: inc/profile.class.php:71 inc/menu.class.php:38 setup.php:96
-#: front/clientinjection.form.php:34
-msgid "Data injection"
-msgstr "Data injection"
-
 #: inc/networkequipmentinjection.class.php:76
 msgid "Number of ports"
 msgstr "Number of ports"
 
-#: inc/networkportinjection.class.php:94
-msgid "Port MAC address"
-msgstr "Port MAC address"
+#: inc/clientinjection.class.php:122
+msgid "Launch the import"
+msgstr "Launch the import"
+
+#: inc/clientinjection.class.php:410
+msgid "Unable to generate the error file"
+msgstr "Unable to generate the error file"
+
+#: inc/injectiontype.class.php:335
+#, php-format
+msgid "This field is also used in %s"
+msgstr "This field is also used in %s"
+
+#: inc/injectiontype.class.php:338 inc/model.class.php:731
+msgid "Additional Information"
+msgstr "Additional Information"
 
 #: inc/phoneinjection.class.php:71
 msgid "Domain name"
 msgstr "Domain name"
 
-#: inc/info.class.php:109 inc/info.class.php:166
-msgid "Mandatory information"
-msgstr "Mandatory information"
+#: inc/computerinjection.class.php:78
+msgid "Antivirus name"
+msgstr "Antivirus name"
 
-#: inc/info.class.php:165
-msgid "Fields"
-msgstr "Fields"
+#: inc/commoninjectionlib.class.php:293
+msgid "No mandatory field is defined for this model"
+msgstr "No mandatory field is defined for this model"
 
-#: inc/model.class.php:754
-msgid "Additional Information"
-msgstr "Additional Information"
+#: inc/commoninjectionlib.class.php:2411
+msgid "Add from CSV file"
+msgstr "Add from CSV file"
 
-#: inc/model.class.php:781
+#: inc/commoninjectionlib.class.php:2411
+msgid "Update from CSV file"
+msgstr "Update from CSV file"
+
+#: inc/commoninjectionlib.class.php:2450
+msgid "No right to import data"
+msgstr "No right to import data"
+
+#: inc/commoninjectionlib.class.php:2454
+msgid "No right to update data"
+msgstr "No right to update data"
+
+#: inc/commoninjectionlib.class.php:2458
+msgid "Size of the inserted value is to expansive"
+msgstr "Size of the inserted value is to expansive"
+
+#: inc/commoninjectionlib.class.php:2462
+msgid "Import not allowed"
+msgstr "Import not allowed"
+
+#: inc/commoninjectionlib.class.php:2466
+msgid "Item not created: the following field is not mapped or is empty"
+msgstr "Item not created: the following field is not mapped or is empty"
+
+#: inc/commoninjectionlib.class.php:2470
+msgid "Network port not connected: no matching network equipment port found"
+msgstr "Network port not connected: no matching network equipment port found"
+
+#: inc/commoninjectionlib.class.php:2474
+msgid "Network port not connected: several network equipment ports match"
+msgstr "Network port not connected: several network equipment ports match"
+
+#: inc/commoninjectionlib.class.php:2478
+msgid ""
+"Network port not connected: the network equipment port is already connected "
+"to another port"
+msgstr ""
+"Network port not connected: the network equipment port is already connected "
+"to another port"
+
+#: inc/commoninjectionlib.class.php:2482
+msgid "Import failed"
+msgstr "Import failed"
+
+#: inc/commoninjectionlib.class.php:2486
+msgid "At least one mandatory field is not present"
+msgstr "At least one mandatory field is not present"
+
+#: inc/commoninjectionlib.class.php:2490
+msgid "Data to insert are correct"
+msgstr "Data to insert are correct"
+
+#: inc/commoninjectionlib.class.php:2494
+msgid "One data is not the good type"
+msgstr "One data is not the good type"
+
+#: inc/commoninjectionlib.class.php:2498
+msgid "Warning"
+msgstr "Warning"
+
+#: inc/commoninjectionlib.class.php:2502
+msgid "Data not found"
+msgstr "Data not found"
+
+#: inc/commoninjectionlib.class.php:2506 inc/model.class.php:1364
+msgid "Undetermined"
+msgstr "Undetermined"
+
+#: inc/networkportinjection.class.php:94
+msgid "Port MAC address"
+msgstr "Port MAC address"
+
+#: inc/model.class.php:763
 msgid "Load this file"
 msgstr "Load this file"
 
-#: inc/model.class.php:865
+#: inc/model.class.php:847
 msgid "Please enter a name for the model"
 msgstr "Please enter a name for the model"
 
-#: inc/model.class.php:968
+#: inc/model.class.php:950
 #, php-format
 msgid "Impossible to copy the file in %s"
 msgstr "Impossible to copy the file in %s"
 
-#: inc/model.class.php:979
+#: inc/model.class.php:961
 msgid "File format is wrong"
 msgstr "File format is wrong"
 
-#: inc/model.class.php:980
+#: inc/model.class.php:962
 msgid "Extension csv required"
 msgstr "Extension csv required"
 
-#: inc/model.class.php:1099
+#: inc/model.class.php:1081
 msgid "The file is ok."
 msgstr "The file is ok."
 
-#: inc/model.class.php:1123
+#: inc/model.class.php:1105
 msgid "The number of columns of the file is incorrect."
 msgstr "The number of columns of the file is incorrect."
 
-#: inc/model.class.php:1125
+#: inc/model.class.php:1107
 #, php-format
 msgid "%d awaited column"
 msgid_plural "%d awaited columns"
 msgstr[0] "%d awaited column"
 msgstr[1] "%d awaited columns"
 
-#: inc/model.class.php:1174
+#: inc/model.class.php:1156
 msgid "At least one column is incorrect"
 msgstr "At least one column is incorrect"
 
-#: inc/model.class.php:1182
+#: inc/model.class.php:1164
 msgid "Into the file"
 msgstr "Into the file"
 
-#: inc/model.class.php:1187
+#: inc/model.class.php:1169
 msgid "From the model"
 msgstr "From the model"
 
-#: inc/model.class.php:1499 front/popup.php:47
+#: inc/model.class.php:1471 front/popup.php:47
 msgid "Data injection report"
 msgstr "Data injection report"
 
-#: inc/model.class.php:1530
+#: inc/model.class.php:1502
 msgid "Array of unsuccessful injections"
 msgstr "Array of unsuccessful injections"
-
-#: inc/contractinjection.class.php:153 inc/contractinjection.class.php:161
-#: inc/contractinjection.class.php:169 inc/contractinjection.class.php:177
-#, php-format
-msgid "%d month"
-msgid_plural "%d months"
-msgstr[0] "%d month"
-msgstr[1] "%d months"
-
-#: front/model.form.php:87 front/clientinjection.form.php:88
-msgid "The file could not be found (Maybe it exceeds the maximum size allowed)"
-msgstr ""
-"The file could not be found (Maybe it exceeds the maximum size allowed)"
 
 #: front/clientinjection.form.php:52
 msgid "One mandatory field is not filled"
 msgstr "One mandatory field is not filled"
+
+#: front/clientinjection.form.php:88 front/model.form.php:87
+msgid "The file could not be found (Maybe it exceeds the maximum size allowed)"
+msgstr ""
+"The file could not be found (Maybe it exceeds the maximum size allowed)"
